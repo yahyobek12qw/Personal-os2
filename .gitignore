@@ -1,0 +1,12 @@
+node_modules/
+public/
+.vercel/
+.env*
+*.log
+.vercel
+__pycache__/
+bilim/media-kit/manbalar.json
+bilim/media-kit/stok_oxirgi.json
+bilim/_kod-asl.json
+
+.env.local

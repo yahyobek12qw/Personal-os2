@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Os';font-weight:500;src:url(file:///home/claude/video1/node_modules/@fontsource/oswald/files/oswald-latin-500-normal.woff2)}
+@font-face{font-family:'Os';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2)}
+@font-face{font-family:'Cp';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+@font-face{font-family:'In';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0F2F4F;position:relative;font-family:'Os',sans-serif}
+.abs{position:absolute}
+.grid{background-color:#0F2F4F;background-image:linear-gradient(rgba(127,211,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(127,211,255,.12) 1px,transparent 1px);background-size:40px 40px}
+#st{left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#v{width:1080px;height:1920px;display:block}
+#tint{left:0;top:0;width:1080px;height:1920px;background:#081626;opacity:0}
+#vig{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+#g1{left:0;top:0;width:1080px;height:760px;background:linear-gradient(180deg,rgba(8,22,38,.88) 0,rgba(8,22,38,.6) 360px,rgba(8,22,38,0) 640px)}
+#g2{left:0;top:1150px;width:1080px;height:770px;background:linear-gradient(0deg,rgba(8,22,38,.7) 0,rgba(8,22,38,.35) 420px,rgba(8,22,38,0) 770px)}
+#diag{left:0;top:0;width:1080px;height:1920px;opacity:0}
+.tag{background:#FF7A1A;color:#0F2F4F;font-weight:700;font-size:40px;letter-spacing:3px;padding:4px 20px 2px;border-radius:6px;white-space:nowrap}
+#t1{left:64px;top:150px}
+#h1{left:60px;top:214px;width:980px;font-weight:700;font-size:128px;line-height:1.0;color:#fff;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 6px 22px rgba(0,0,0,.5)}
+#h1 div{transform-origin:0 60%}
+.o{color:#FF7A1A}
+.lb{background:#0F2F4F;border:3px solid #7FD3FF;border-radius:8px;padding:10px 22px 8px;font-family:'Cp';font-weight:700;font-size:38px;color:#fff;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.lb i{font-style:normal;color:#7FD3FF}
+.lb.or{border-color:#FF7A1A}
+.lb.or i{color:#FF7A1A}
+#cap{left:70px;top:1395px;width:840px;text-align:center}
+#capb{display:inline-block;background:rgba(8,22,38,.78);border-radius:14px;padding:12px 26px 10px;font-weight:500;font-size:56px;line-height:1.18;color:#fff;transform-origin:50% 50%}
+#capb b{font-weight:700;color:#FF7A1A}
+.big{left:0;width:1080px;text-align:center;font-weight:700;font-size:176px;line-height:.98;color:#fff;text-transform:uppercase;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.big div{transform-origin:50% 60%}
+.code{font-family:'Cp';font-weight:700;font-size:34px;color:#7FD3FF;background:rgba(15,47,79,.92);border:2px solid #7FD3FF;border-radius:6px;padding:6px 16px 4px;white-space:nowrap}
+/* yakun kartasi */
+#card{left:60px;top:300px;width:960px;border:3px solid #7FD3FF;border-radius:14px;padding:44px 46px 34px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+#card .k{font-family:'Cp';font-weight:700;font-size:36px;color:#7FD3FF;letter-spacing:2px}
+#card .h{font-weight:700;font-size:96px;line-height:1.0;color:#fff;text-transform:uppercase;margin:6px 0 22px}
+.row{display:flex;gap:24px;align-items:flex-start;padding:22px 0;border-top:2px solid rgba(127,211,255,.25)}
+.row .c{flex:0 0 58px;height:58px;border-radius:50%;background:#FF7A1A;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.row .x{font-family:'In';font-weight:700;font-size:44px;line-height:1.2;color:#fff}
+.row .x i{font-style:normal;color:#7FD3FF}
+#card .f{font-family:'Cp';font-weight:700;font-size:27px;color:#9fc9e6;margin-top:18px;letter-spacing:1px}
+#save{left:60px;top:1130px;display:flex;align-items:center;gap:20px;background:#FF7A1A;color:#0F2F4F;font-weight:700;font-size:62px;letter-spacing:2px;padding:14px 40px 10px;border-radius:999px;text-transform:uppercase;transform-origin:0 50%}
+</style></head><body>
+<div id="st" class="abs"><img id="v" src="f_5940870.jpg"></div>
+<div id="diag" class="abs grid">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <pattern id="hatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="22" stroke="rgba(127,211,255,.22)" stroke-width="3"/></pattern>
+    <clipPath id="soil"><path d="M520 650 L1080 618 L1080 1340 L520 1340 Z"/></clipPath>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#FF7A1A"/></marker>
+  </defs>
+  <text x="80" y="250" font-family="Cp" font-weight="700" font-size="36" fill="#7FD3FF" letter-spacing="3">SECTION A–A</text>
+  <text x="76" y="352" font-family="Os" font-weight="700" font-size="92" fill="#fff">UNDER THE <tspan fill="#FF7A1A">SURFACE</tspan></text>
+  <path d="M520 650 L1080 618 L1080 1340 L520 1340 Z" fill="url(#hatch)"/>
+  <path d="M520 650 L1080 618" stroke="#7FD3FF" stroke-width="5"/>
+  <text x="1050" y="600" text-anchor="end" font-family="Cp" font-weight="700" font-size="30" fill="#cfe9ff">GRADE</text>
+  <g clip-path="url(#soil)"><circle id="wet" cx="570" cy="660" r="0" fill="rgba(127,211,255,.34)" stroke="#7FD3FF" stroke-width="4" stroke-dasharray="14 10"/></g>
+  <path d="M60 1262 L420 1262" stroke="#cfe9ff" stroke-width="4"/>
+  <text x="90" y="1225" font-family="Cp" font-weight="700" font-size="34" fill="#cfe9ff">BASEMENT</text>
+  <rect x="420" y="420" width="100" height="842" fill="rgba(255,255,255,.05)" stroke="#fff" stroke-width="5"/>
+  <rect x="376" y="1262" width="190" height="70" fill="rgba(255,255,255,.05)" stroke="#fff" stroke-width="5"/>
+  <text x="380" y="1376" font-family="Cp" font-weight="700" font-size="28" fill="#cfe9ff">FOOTING</text>
+  <rect x="588" y="420" width="34" height="178" fill="none" stroke="#fff" stroke-width="5"/>
+  <g id="fall" stroke="#7FD3FF" stroke-width="7" stroke-linecap="round"><line x1="605" y1="606" x2="605" y2="640" stroke-dasharray="10 12"/></g>
+  <g id="press" stroke="#FF7A1A" stroke-width="10" stroke-linecap="round" marker-end="url(#ah)">
+    <line x1="800" y1="790" x2="560" y2="790"/><line x1="800" y1="910" x2="560" y2="910"/><line x1="800" y1="1030" x2="560" y2="1030"/><line x1="800" y1="1150" x2="560" y2="1150"/>
+  </g>
+  <text id="pressT" x="600" y="1300" font-family="Cp" font-weight="700" font-size="36" fill="#FF7A1A">WET SOIL → PRESSURE</text>
+  <polyline id="crack" points="521,925 498,948 474,938 450,966 419,958" fill="none" stroke="#FF7A1A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
+  <text id="crackT" x="404" y="912" text-anchor="end" font-family="Cp" font-weight="700" font-size="32" fill="#FF7A1A">CRACK</text>
+  <g id="drips" fill="#7FD3FF"><circle cx="405" cy="970" r="9"/><circle cx="398" cy="970" r="7"/><circle cx="410" cy="970" r="6"/></g>
+</svg>
+</div>
+<div id="tint" class="abs"></div>
+<div id="vig" class="abs"></div>
+<div id="g1" class="abs"></div>
+<div id="g2" class="abs"></div>
+
+<!-- ekran ustidagi belgilar -->
+<svg id="ov" class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity=".6"/></filter>
+  <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7FD3FF"/></marker>
+  <marker id="ao" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#FF7A1A"/></marker>
+  <clipPath id="pipeclip"><rect id="pcr" x="790" y="1100" width="0" height="300"/></clipPath></defs>
+  <!-- S1 -->
+  <g id="o1" filter="url(#s)"><circle id="c1" cx="540" cy="696" r="92" fill="none" stroke="#FF7A1A" stroke-width="9" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 540 696)"/></g>
+  <!-- S2 -->
+  <g id="o2" filter="url(#s)"><circle id="c2" cx="540" cy="696" r="178" fill="none" stroke="#FF7A1A" stroke-width="11" stroke-dasharray="1119" stroke-dashoffset="1119" transform="rotate(-90 540 696)"/>
+    <path id="c2l" d="M540 518 L540 470" stroke="#FF7A1A" stroke-width="7"/></g>
+  <!-- S3 -->
+  <g id="o3" filter="url(#s)">
+    <path id="a3" d="M560 400 C 600 700 560 1000 520 1150" fill="none" stroke="#7FD3FF" stroke-width="7" stroke-dasharray="18 14" marker-end="url(#ab)"/>
+    <ellipse id="e3" cx="518" cy="1238" rx="190" ry="110" fill="none" stroke="#FF7A1A" stroke-width="10"/>
+    <g id="d3" stroke="#7FD3FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 10" marker-end="url(#ab)"><path d="M430 1270 L400 1350"/><path d="M520 1290 L520 1365"/><path d="M610 1270 L640 1350"/></g>
+  </g>
+  <!-- S6 -->
+  <g id="o6" filter="url(#s)">
+    <g clip-path="url(#pipeclip)">
+      <path d="M782 1186 L782 1262 Q782 1292 752 1292 L170 1292" fill="none" stroke="#7FD3FF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>
+      <path d="M782 1186 L782 1262 Q782 1292 752 1292 L170 1292" fill="none" stroke="#7FD3FF" stroke-width="6" stroke-dasharray="20 12"/>
+    </g>
+    <g id="spl" stroke="#7FD3FF" stroke-width="6" stroke-linecap="round"><path d="M160 1292 L110 1262"/><path d="M155 1300 L98 1300"/><path d="M160 1308 L112 1338"/></g>
+    <g id="dim" stroke="#FF7A1A" stroke-width="6"><path d="M170 1150 L782 1150"/><path d="M170 1122 L170 1178"/><path d="M782 1122 L782 1178"/></g>
+  </g>
+  <!-- S7 -->
+  <g id="o7" filter="url(#s)" stroke="#FF7A1A" stroke-width="9" stroke-linecap="round" fill="none" marker-end="url(#ao)" stroke-dasharray="22 16">
+    <path id="f71" d="M720 830 C 730 980 760 1120 790 1250"/><path id="f72" d="M880 820 C 900 970 950 1110 1000 1230"/>
+  </g>
+</svg>
+
+<!-- S1 sarlavha -->
+<div id="t1" class="abs tag">HOME CHECK · 01</div>
+<div id="h1" class="abs"><div id="h1a">Where does</div><div id="h1b" class="o">this water go?</div></div>
+<!-- S2 -->
+<div id="l2" class="abs lb or" style="left:540px;top:380px;transform:translateX(-50%)">DISCHARGE: <i>0 FT</i> FROM WALL</div>
+<!-- S3 -->
+<div id="l3" class="abs lb" style="left:80px;top:170px">OVERFLOW → <i>SOIL AT THE WALL</i></div>
+<div id="l3b" class="abs lb or" style="left:700px;top:1090px">SOAKED</div>
+<!-- S4b -->
+<div id="l4" class="abs lb or" style="left:80px;top:170px">WATER FINDS <i>CRACKS</i></div>
+<!-- S5 -->
+<div id="b5" class="abs big" style="top:700px"><div id="b5a">The fix</div><div id="b5b" class="o">is cheap.</div></div>
+<!-- S6 -->
+<div id="t6" class="abs tag" style="left:64px;top:150px">FIX 1 · EXTENSION</div>
+<div id="k6" class="abs code" style="left:64px;top:222px">IRC R801.3 · expansive soils</div>
+<div id="l6" class="abs lb or" style="left:476px;top:1040px;transform:translateX(-50%)"><i>≥ 5 FT</i> (1.5 m)</div>
+<!-- S7 -->
+<div id="t7" class="abs tag" style="left:64px;top:150px">FIX 2 · SLOPE</div>
+<div id="k7" class="abs code" style="left:64px;top:222px">IRC R401.3</div>
+<div id="m7" class="abs grid" style="left:60px;top:930px;width:560px;height:400px;border:3px solid #7FD3FF;border-radius:10px;box-shadow:0 20px 44px rgba(0,0,0,.5)">
+  <svg width="554" height="394" viewBox="0 0 554 394">
+    <text x="22" y="44" font-family="Cp" font-weight="700" font-size="28" fill="#7FD3FF" letter-spacing="2">SECTION B–B</text>
+    <rect x="40" y="70" width="46" height="250" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M86 120 L520 120" stroke="rgba(207,233,255,.5)" stroke-width="3" stroke-dasharray="10 8"/>
+    <path id="m7g" d="M86 120 L520 210" stroke="#7FD3FF" stroke-width="5"/>
+    <g id="m7d" stroke="#FF7A1A" stroke-width="4"><path d="M500 122 L500 206"/><path d="M488 122 L512 122"/><path d="M488 206 L512 206"/></g>
+    <text id="m7t1" x="490" y="176" text-anchor="end" font-family="Cp" font-weight="700" font-size="30" fill="#FF7A1A">6 IN ↓</text>
+    <g stroke="#cfe9ff" stroke-width="3"><path d="M86 300 L500 300"/><path d="M86 288 L86 312"/><path d="M500 288 L500 312"/></g>
+    <text x="293" y="285" text-anchor="middle" font-family="Cp" font-weight="700" font-size="30" fill="#cfe9ff">FIRST 10 FT</text>
+    <text x="293" y="352" text-anchor="middle" font-family="Cp" font-weight="700" font-size="24" fill="#9fc9e6">15 cm DROP IN 3 m</text>
+  </svg>
+</div>
+<!-- S8 -->
+<div id="b8" class="abs big" style="top:640px"><div id="b8a">Codes</div><div id="b8b">vary.</div></div>
+<div id="l8" class="abs lb or" style="left:540px;top:1080px;transform:translateX(-50%)">CHECK <i>YOUR LOCAL</i> CODE</div>
+<!-- S9 -->
+<div id="card" class="abs grid">
+  <div class="k">HOME CHECK · 01</div>
+  <div class="h">Downspout <span class="o">water</span></div>
+  <div class="row" id="r1"><div class="c"><svg width="30" height="26" viewBox="0 0 38 34"><path d="M5 18 L15 27 L33 7" fill="none" stroke="#0F2F4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="x">Extension: water lands <i>5&nbsp;ft+ (1.5&nbsp;m)</i> from the wall</div></div>
+  <div class="row" id="r2"><div class="c"><svg width="30" height="26" viewBox="0 0 38 34"><path d="M5 18 L15 27 L33 7" fill="none" stroke="#0F2F4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="x">Slope: <i>6&nbsp;in</i> drop in the first <i>10&nbsp;ft</i> (15&nbsp;cm&nbsp;/&nbsp;3&nbsp;m)</div></div>
+  <div class="row" id="r3"><div class="c"><svg width="30" height="26" viewBox="0 0 38 34"><path d="M5 18 L15 27 L33 7" fill="none" stroke="#0F2F4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="x">Rain barrel: send the <i>overflow</i> away too</div></div>
+  <div class="f">IRC R801.3 · R401.3 — CODES VARY, CHECK LOCAL CODE</div>
+</div>
+<div id="save" class="abs"><svg width="40" height="52" viewBox="0 0 46 60"><path d="M4 4 H42 V56 L23 42 L4 56 Z" fill="#0F2F4F"/></svg>Save this</div>
+
+<div id="cap" class="abs"><div id="capb"></div></div>
+
+<script>
+const $ = (i) => document.getElementById(i);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eIO = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = (x) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .28) => (t < t0 ? 0 : eBack(p(t, t0, t0 + d)));
+const show = (id, on, t0, t, d = .28, org) => { const e = $(id); e.style.opacity = on && t >= t0 ? 1 : 0; const base = e.dataset.base || ''; e.style.transform = `${base} scale(${on ? pop(t, t0, d) : 0})`; if (org) e.style.transformOrigin = org; };
+['l2', 'l6', 'l8'].forEach((i) => $(i).dataset.base = 'translateX(-50%)');
+// sahnalar: t0, t1, manba, kadrlar, z0, z1, ox%, oy%, ty
+const SC = [
+  [0, 2.2, 'f_5940870.jpg', 0, 1.0, 1.05, 50, 36.25, 0],
+  [2.2, 4.45, 'f_5940870.jpg', 0, 1.8, 1.92, 50, 36.25, 0],
+  [4.45, 8.40, 'd1', 130, 1.16, 1.21, 50, 50, -140],
+  [8.40, 10.25, 'diag', 0, 1, 1, 50, 50, 0],
+  [10.25, 12.20, 'c1', 72, 1.0, 1.1, 50, 45, 0],
+  [12.20, 14.15, 'r1', 69, 1.05, 1.12, 50, 30, 0],
+  [14.15, 18.15, 'f_8500497.jpg', 0, 1.0, 1.04, 46, 66, 0],
+  [18.15, 22.45, 'f_29052545.jpg', 0, 1.0, 1.05, 70, 43, 0],
+  [22.45, 25.05, 'w1', 91, 1.0, 1.06, 50, 50, 0],
+  [25.05, 30.5, 'e1', 159, 1.05, 1.1, 50, 50, 0]];
+const CAP = [[2.30, 4.40, 'Right at the <b>foundation.</b>'], [4.60, 8.35, 'When the barrel overflows, the <b>soil against the wall</b> gets soaked.'],
+  [8.55, 12.15, 'Wet soil <b>pushes on the wall</b>, and seeps through any crack.'], [14.30, 18.10, 'Add an extension, so water lands <b>at least 5 feet away.</b>'],
+  [18.30, 22.40, 'Then check the slope: <b>6 inches of drop</b> in the first 10 feet.']];
+let cur = '', capK = -1;
+window.kadr = async function (t) {
+  const si = SC.findIndex((q) => t >= q[0] && t < q[1]); const s = SC[si];
+  const im = $('v'), stg = $('st');
+  if (s[2] === 'diag') { stg.style.opacity = 0; } else {
+    stg.style.opacity = 1;
+    const src = s[3] ? `${s[2]}/${String(Math.round(cl(Math.floor((t - s[0]) * 30) + 1, 1, s[3]))).padStart(4, '0')}.jpg` : s[2];
+    if (src !== cur) { cur = src; im.src = src; await im.decode(); }
+    const k = p(t, s[0], s[1]); let z = s[4] + (s[5] - s[4]) * k; let blur = 0;
+    if (si === 1) { z = 1.05 + (1.8 - 1.05) * eOut(p(t, 2.2, 2.5)) + .12 * p(t, 2.5, 4.45); blur = 9 * Math.sin(Math.PI * p(t, 2.2, 2.5)); }
+    else if (si > 0) { z *= 1 + .07 * (1 - eOut(p(t, s[0], s[0] + .28))); blur = 7 * (1 - p(t, s[0], s[0] + .16)); }
+    stg.style.transformOrigin = `${s[6]}% ${s[7]}%`; stg.style.transform = `translateY(${s[8]}px) scale(${z})`; stg.style.filter = blur > .2 ? `blur(${blur}px)` : 'none';
+  }
+  // diagramma
+  const dg = $('diag'); dg.style.opacity = si === 3 ? 1 : 0;
+  if (si === 3) {
+    $('wet').setAttribute('r', 340 * eOut(p(t, 8.55, 9.5)));
+    $('fall').style.opacity = t < 9.6 ? 1 : 0; $('fall').querySelector('line').setAttribute('stroke-dashoffset', -t * 90);
+    [...$('press').children].forEach((l, i) => { const q = eOut(p(t, 9.15 + i * .09, 9.4 + i * .09)); l.style.opacity = q > 0 ? 1 : 0; l.setAttribute('x2', 800 - 240 * q); });
+    $('pressT').style.opacity = eOut(p(t, 9.45, 9.65));
+    $('crack').setAttribute('stroke-dashoffset', 140 * (1 - eOut(p(t, 9.85, 10.1))));
+    $('crackT').style.opacity = eOut(p(t, 9.95, 10.1));
+    [...$('drips').children].forEach((c, i) => { const ph = ((t - 9.95 - i * .1) * 1.6) % 1; c.style.opacity = t > 9.95 + i * .1 ? 1 : 0; c.setAttribute('cy', 975 + 260 * (ph < 0 ? 0 : ph * ph)); });
+  }
+  // fon qorayishi
+  $('tint').style.opacity = si === 5 ? .38 : si === 8 ? .45 : si === 9 ? .55 : 0;
+  $('g1').style.opacity = si === 0 || si === 6 || si === 7 ? 1 : si === 2 || si === 4 ? .7 : 0;
+  $('g2').style.opacity = [1, 2, 3, 4, 6, 7].includes(si) ? 1 : 0;
+  $('vig').style.opacity = si === 3 ? 0 : 1;
+  // S1
+  const on1 = si === 0;
+  $('t1').style.opacity = on1 ? eOut(p(t, .05, .25)) : 0; $('t1').style.transform = `translateX(${-60 * (1 - eOut(p(t, .05, .3)))}px)`;
+  show('h1a', on1, .3, t, .3); show('h1b', on1, .9, t, .3);
+  $('o1').style.opacity = on1 ? 1 : 0; $('c1').setAttribute('stroke-dashoffset', 578 * (1 - eIO(p(t, 1.15, 1.6))));
+  // S2
+  const on2 = si === 1;
+  $('o2').style.opacity = on2 ? 1 : 0; $('c2').setAttribute('stroke-dashoffset', 1119 * (1 - eIO(p(t, 2.45, 2.85)))); $('c2l').style.opacity = t > 2.8 ? 1 : 0;
+  show('l2', on2, 2.85, t, .3, '50% 100%');
+  // S3
+  const on3 = si === 2;
+  $('o3').style.opacity = on3 ? 1 : 0;
+  $('a3').setAttribute('stroke-dashoffset', -t * 60); $('a3').style.opacity = eOut(p(t, 4.75, 5.0));
+  $('e3').style.opacity = t > 5.6 ? 1 : 0; $('e3').setAttribute('transform', `translate(518 1238) scale(${pop(t, 5.6, .3)}) translate(-518 -1238)`);
+  $('d3').style.opacity = eOut(p(t, 6.4, 6.7)); $('d3').setAttribute('stroke-dashoffset', -t * 50);
+  show('l3', on3, 4.75, t, .3, '0 50%'); show('l3b', on3, 6.9, t, .3, '0 50%');
+  // S4b
+  show('l4', si === 4, 10.45, t, .3, '0 50%');
+  // S5
+  show('b5a', si === 5, 12.4, t, .3); show('b5b', si === 5, 12.85, t, .3);
+  // S6
+  const on6 = si === 6;
+  $('o6').style.opacity = on6 ? 1 : 0;
+  const pk = eIO(p(t, 14.45, 15.35)); $('pcr').setAttribute('x', 790 - 650 * pk); $('pcr').setAttribute('width', 650 * pk + 20);
+  $('spl').style.opacity = t > 15.35 ? .55 + .45 * Math.abs(Math.sin(t * 9)) : 0;
+  $('dim').style.opacity = eOut(p(t, 15.5, 15.75));
+  show('l6', on6, 15.75, t, .3, '50% 100%');
+  $('t6').style.opacity = on6 ? eOut(p(t, 14.2, 14.4)) : 0; $('k6').style.opacity = on6 ? eOut(p(t, 14.4, 14.6)) : 0;
+  // S7
+  const on7 = si === 7;
+  $('o7').style.opacity = on7 ? eOut(p(t, 18.5, 18.8)) : 0; $('o7').setAttribute('stroke-dashoffset', -t * 70);
+  $('t7').style.opacity = on7 ? eOut(p(t, 18.2, 18.4)) : 0; $('k7').style.opacity = on7 ? eOut(p(t, 18.4, 18.6)) : 0;
+  const m7 = $('m7'); m7.style.opacity = on7 ? eOut(p(t, 18.9, 19.15)) : 0; m7.style.transform = `translateY(${60 * (1 - eOut(p(t, 18.9, 19.2)))}px) rotate(-1.2deg)`;
+  const gk = eIO(p(t, 19.3, 19.9)); $('m7g').setAttribute('d', `M86 120 L${86 + 434} ${120 + 90 * gk}`);
+  $('m7d').style.opacity = t > 19.9 ? 1 : 0; $('m7t1').style.opacity = eOut(p(t, 19.95, 20.15));
+  // S8
+  show('b8a', si === 8, 22.7, t, .3); show('b8b', si === 8, 23.05, t, .3); show('l8', si === 8, 23.65, t, .3, '50% 50%');
+  // S9
+  const on9 = si === 9, c = $('card');
+  c.style.opacity = on9 ? eOut(p(t, 25.1, 25.35)) : 0; c.style.transform = `translateY(${110 * (1 - eOut(p(t, 25.1, 25.45)))}px)`;
+  [['r1', 25.5], ['r2', 25.75], ['r3', 26.0]].forEach(([id, t0]) => { const e = $(id); e.style.opacity = eOut(p(t, t0, t0 + .2)); e.style.transform = `translateX(${(1 - eOut(p(t, t0, t0 + .25))) * 40}px)`; });
+  show('save', on9, 25.35, t, .32, '0 50%');
+  // subtitr
+  const ci = CAP.findIndex((q) => t >= q[0] && t < q[1]); const cb = $('capb');
+  if (ci >= 0) { if (ci !== capK) { capK = ci; cb.innerHTML = CAP[ci][2]; } const q = p(t, CAP[ci][0], CAP[ci][0] + .14); cb.style.opacity = q; cb.style.transform = `scale(${.92 + .08 * eOut(q)})`; } else cb.style.opacity = 0;
+};
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => 0))]).then(async () => { await window.kadr(0); document.body.dataset.ok = 1; });
+</script>
+</body></html>

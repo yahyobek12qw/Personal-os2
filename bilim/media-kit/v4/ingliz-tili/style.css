@@ -1,0 +1,19 @@
+@import url(../node_modules/@fontsource/inter/600.css);@import url(../node_modules/@fontsource/inter/700.css);@import url(../node_modules/@fontsource/inter/800.css);@import url(../node_modules/@fontsource/inter/900.css);@import url(../node_modules/@fontsource/jetbrains-mono/700.css);@import url(../node_modules/@fontsource/fredoka/600.css);@import url(../node_modules/@fontsource/fredoka/700.css);@import url(../node_modules/@fontsource/dm-serif-display/400-italic.css);
+*{box-sizing:border-box}html,body{margin:0;background:#000}#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter}#ov{position:absolute;inset:0}
+.grad{position:absolute;left:0;right:0;top:0;height:660px;background:linear-gradient(rgba(10,14,20,.86),rgba(10,14,20,.6) 62%,rgba(10,14,20,0))}
+.chip{position:absolute;left:64px;top:300px;font:700 30px/1 "JetBrains Mono";letter-spacing:.12em;padding:12px 18px;border-radius:10px;background:#fff;color:#141a22}
+.h{position:absolute;left:64px;right:64px;top:372px;font:900 104px/1.04 Inter;letter-spacing:-.025em;color:#fff;text-shadow:0 6px 28px rgba(0,0,0,.5)}.h b.r{color:#FF6B5E}.h b.g{color:#3FE08F}
+.bub{position:absolute;max-width:720px;padding:32px 40px 34px;border-radius:44px;font:800 60px/1.14 Inter;box-shadow:0 18px 44px rgba(0,0,0,.35);transform-origin:50% 100%}
+.bub.b{background:#fff;color:#141a22;border-bottom-right-radius:10px}.bub.x{background:#fff;color:#141a22;border:7px solid #fff;border-bottom-left-radius:10px}.bub.x.bad{background:#FFE9E6;color:#B3261E;border-color:#E5352B}
+.bub.ok{background:#12A765;color:#fff;border-bottom-left-radius:10px}.bub small{display:block;font:600 36px/1.2 Inter;margin-top:12px;opacity:0}
+.tag{position:absolute;top:-36px;right:-12px;font:800 34px/1 Inter;letter-spacing:.06em;color:#fff;padding:13px 19px;border-radius:14px;transform:scale(0)}.tag.r{background:#E5352B}.tag.g{background:#141a22}
+.dim{position:absolute;inset:0;background:#0b1016}
+.pat{position:absolute;left:64px;right:64px;top:700px;background:#fff;border-radius:44px;padding:48px 48px 52px;box-shadow:0 18px 44px rgba(0,0,0,.35);font:800 76px/1.12 Inter;color:#141a22}.pat u{text-decoration:none;display:inline-block;min-width:230px;border-bottom:8px solid #12A765}
+.chips{position:absolute;left:64px;right:64px;top:1010px;display:flex;flex-wrap:wrap;gap:20px}.chips i{font:700 50px/1 Inter;font-style:normal;background:#12A765;color:#fff;border-radius:40px;padding:22px 34px}.chips i small{font:600 30px Inter;opacity:.75;margin-left:12px}
+.cta{position:absolute;left:64px;right:64px;top:1290px;font:700 46px/1.2 Inter;color:#fff}
+
+/* v5 (egasi 2026-11-28, muqova5 «en3» bilan bir xil): Fredoka sarlavha va pufakchalar, yalpiz urg'u, chiziqchali yorliq */
+.h{font:700 104px/1.04 Fredoka;letter-spacing:-.01em}.h b.g{color:#3DDC97}.h b.r{color:#FF6B5E}
+.chip{background:none;color:#3DDC97;padding:12px 0 12px 70px}.chip::before{content:"";position:absolute;left:0;top:50%;width:52px;height:5px;margin-top:-2px;background:#3DDC97;border-radius:3px}
+.bub{font:700 58px/1.14 Fredoka}.bub small{font:italic 400 38px/1.2 'DM Serif Display'}
+.pat{font:700 74px/1.12 Fredoka}.chips i{font:600 50px/1 Fredoka}

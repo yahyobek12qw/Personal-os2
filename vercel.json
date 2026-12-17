@@ -1,0 +1,165 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/chat.ts": {
+      "maxDuration": 120
+    },
+    "api/os.ts": {
+      "maxDuration": 120
+    },
+    "api/media.ts": {
+      "maxDuration": 30
+    },
+    "api/bilim.ts": {
+      "maxDuration": 10,
+      "includeFiles": "bilim/**"
+    },
+    "api/menejer.ts": {
+      "maxDuration": 120
+    },
+    "api/stok.ts": {
+      "maxDuration": 30
+    },
+    "api/agent.ts": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/ffmpeg/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/tahrir",
+      "destination": "https://studiya-montaj.vercel.app/tahrir"
+    },
+    {
+      "source": "/tahrir/:path*",
+      "destination": "https://studiya-montaj.vercel.app/tahrir/:path*"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/menejer",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=00",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=01",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=02",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=04",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=05",
+      "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=06",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=07",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=08",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=09",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=10",
+      "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=11",
+      "schedule": "0 11 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=12",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=13",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=14",
+      "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=15",
+      "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=16",
+      "schedule": "0 16 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=17",
+      "schedule": "0 17 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=18",
+      "schedule": "0 18 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=19",
+      "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=20",
+      "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=21",
+      "schedule": "0 21 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=22",
+      "schedule": "0 22 * * *"
+    },
+    {
+      "path": "/api/menejer?avtopilot=1&s=23",
+      "schedule": "0 23 * * *"
+    }
+  ]
+}

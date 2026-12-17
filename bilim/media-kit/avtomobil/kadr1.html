@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'BC';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:'BC';font-weight:800;src:url(file:///home/claude/video1/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2)}
+@font-face{font-family:'BC';font-weight:900;src:url(file:///home/claude/video1/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-900-normal.woff2)}
+@font-face{font-family:'BC';font-style:italic;font-weight:800;src:url(file:///home/claude/video1/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:'BC',sans-serif}
+.k{position:absolute;inset:0}
+.fon{background:url(fon.jpg) center/cover}
+.g1{background:linear-gradient(180deg,rgba(9,11,16,.82) 0,rgba(9,11,16,.62) 430px,rgba(9,11,16,.18) 760px,rgba(9,11,16,0) 900px)}
+.g2{background:linear-gradient(0deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 360px)}
+.nishon{position:absolute;left:72px;top:150px;background:#FFCC00;color:#111;font-weight:800;font-style:italic;font-size:40px;letter-spacing:2px;padding:6px 22px 4px;border-radius:10px;transform:skewX(-6deg)}
+.sar{position:absolute;left:68px;top:222px;width:944px;font-weight:900;font-size:168px;line-height:.9;text-transform:uppercase;color:#fff;letter-spacing:-1px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.45)}
+.sar .s{color:#FFCC00}
+.svet{position:absolute;left:72px;top:600px;display:flex;align-items:center;gap:18px;background:rgba(10,12,18,.72);border:2px solid rgba(255,255,255,.18);
+  color:#fff;font-weight:800;font-size:46px;letter-spacing:1.5px;padding:10px 28px 8px 18px;border-radius:999px}
+.lamp{width:40px;height:40px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 18px 6px rgba(255,43,43,.85),inset 0 -6px 10px rgba(120,0,0,.6)}
+.vaqt{position:absolute;left:880px;top:572px;width:132px;height:132px}
+.vaqt b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:76px;padding-top:4px}
+</style></head><body>
+<div class="k fon"></div>
+<div class="k g1"></div>
+<div class="k g2"></div>
+
+<svg class="k" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <filter id="soya" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity=".55"/></filter>
+  </defs>
+  <!-- halqalar -->
+  <g fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="20 12" filter="url(#soya)">
+    <ellipse cx="486" cy="1250" rx="76" ry="138"/>
+    <ellipse cx="676" cy="1468" rx="72" ry="130"/>
+    <ellipse cx="836" cy="1470" rx="72" ry="130"/>
+  </g>
+  <!-- harf nishonlari -->
+  <g filter="url(#soya)" font-family="BC" font-weight="900" font-size="62" text-anchor="middle">
+    <circle cx="486" cy="1060" r="44" fill="#FFCC00" stroke="#111" stroke-width="5"/><text x="486" y="1082" fill="#111">A</text>
+    <circle cx="676" cy="1286" r="44" fill="#FFCC00" stroke="#111" stroke-width="5"/><text x="676" y="1308" fill="#111">B</text>
+    <circle cx="836" cy="1288" r="44" fill="#FFCC00" stroke="#111" stroke-width="5"/><text x="836" y="1310" fill="#111">C</text>
+  </g>
+</svg>
+
+<div class="nishon">YHQ TEST · №1</div>
+<div class="sar" id="sar">Qaysi mashina<br><span class="s">jarima</span> oladi?</div>
+<div class="svet"><span class="lamp"></span>SVETOFOR — QIZIL</div>
+<div class="vaqt">
+  <svg width="132" height="132" viewBox="0 0 132 132">
+    <circle cx="66" cy="66" r="58" fill="rgba(10,12,18,.72)" stroke="rgba(255,255,255,.25)" stroke-width="8"/>
+    <circle cx="66" cy="66" r="58" fill="none" stroke="#FFCC00" stroke-width="8" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="0" transform="rotate(-90 66 66)"/>
+  </svg>
+  <b>5</b>
+</div>
+<script>
+// sarlavhani kenglikka moslash
+document.fonts.ready.then(()=>{const s=document.getElementById('sar');let f=168;while(s.scrollWidth>944&&f>90){f-=2;s.style.fontSize=f+'px'}document.body.dataset.ok=f});
+</script>
+</body></html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="overlay.css">
+<script src="words.js"></script><script src="story.js"></script><script src="overlay.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="stage"><div id="ov"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080, H = 1920;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+const eo = (x) => { x = cl(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+const eio = (x) => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const ramp = (t, a, b) => sm((t - a) / (b - a));
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById('stage').prepend(renderer.domElement);
+renderer.domElement.style.position = 'absolute';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0a111d');
+scene.fog = new THREE.Fog('#0a111d', 6, 16);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+const cam = new THREE.PerspectiveCamera(36, W / H, 0.05, 60);
+
+// ---------- teksturalar ----------
+function canvasTex(w, h, draw, rep = [1, 1]) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const woodTex = canvasTex(256, 1024, (g, w, h) => {
+  g.fillStyle = '#5a3c27'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 160; i++) { const x = rnd() * w; g.strokeStyle = `rgba(${rnd() < .5 ? '30,18,10' : '120,86,58'},${.08 + rnd() * .18})`; g.lineWidth = 1 + rnd() * 3; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= h; y += 32) g.lineTo(x + Math.sin(y * .01 + i) * 6, y); g.stroke(); }
+  for (let k = 0; k < 3; k++) { const x = rnd() * w, y = rnd() * h; const gr = g.createRadialGradient(x, y, 2, x, y, 18); gr.addColorStop(0, 'rgba(25,14,8,.8)'); gr.addColorStop(1, 'rgba(25,14,8,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, 10, 22, 0, 0, 7); g.fill(); }
+});
+const woodRough = canvasTex(128, 512, (g, w, h) => { g.fillStyle = '#9a9a9a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(${rnd() < .5 ? 40 : 220},${rnd() < .5 ? 40 : 220},${rnd() < .5 ? 40 : 220},.15)`; g.fillRect(rnd() * w, rnd() * h, 2, 10 + rnd() * 40); } });
+const brushed = canvasTex(512, 64, (g, w, h) => { g.fillStyle = '#8a8a8a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(${rnd() < .5 ? 50 : 200},${rnd() < .5 ? 50 : 200},${rnd() < .5 ? 50 : 200},.25)`; g.fillRect(rnd() * w, rnd() * h, 40 + rnd() * 160, 1); } });
+
+// ---------- materiallar ----------
+const mSteel = new THREE.MeshStandardMaterial({ color: '#cdd3db', metalness: 1, roughness: 0.3, roughnessMap: brushed });
+const mSteelDark = new THREE.MeshStandardMaterial({ color: '#59606b', metalness: 1, roughness: 0.42 });
+const mCut = new THREE.MeshStandardMaterial({ color: '#2b3038', metalness: 0.8, roughness: 0.55 });
+const mBrass = new THREE.MeshStandardMaterial({ color: '#d9a94a', metalness: 1, roughness: 0.28 });
+const mHole = new THREE.MeshBasicMaterial({ color: '#030405' });
+const mWood = new THREE.MeshStandardMaterial({ map: woodTex, roughnessMap: woodRough, roughness: 0.75, metalness: 0 });
+const mSpring = new THREE.MeshStandardMaterial({ color: '#aab1bb', metalness: 1, roughness: 0.35 });
+const mRed = new THREE.MeshStandardMaterial({ color: '#d8342b', roughness: 0.5, metalness: 0.0, emissive: '#3a0805' });
+const mWater = new THREE.MeshStandardMaterial({ color: '#2f8fff', roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.55, emissive: '#0a3a80', emissiveIntensity: 0.6, depthWrite: false });
+const mIce = new THREE.MeshStandardMaterial({ color: '#cfeeff', roughness: 0.12, metalness: 0.3, emissive: '#2a78c0', emissiveIntensity: 0.25, transparent: true, opacity: 0.92 });
+const mDrop = new THREE.MeshStandardMaterial({ color: '#7cc8ff', roughness: 0.05, metalness: 0.1, emissive: '#2a7fff', emissiveIntensity: 0.9, transparent: true, opacity: 0.9 });
+const mOil = new THREE.MeshStandardMaterial({ color: '#ffb22e', roughness: 0.1, metalness: 0.2, emissive: '#ff9a10', emissiveIntensity: 1.6 });
+const mCan = new THREE.MeshStandardMaterial({ color: '#2f5d4a', roughness: 0.45, metalness: 0.6 });
+const RUST = new THREE.Color('#a4521f');
+
+// ---------- yorug'lik ----------
+scene.add(new THREE.HemisphereLight('#9db8e0', '#2a1e16', 0.55));
+const key = new THREE.SpotLight('#ffd6a0', 60, 0, 0.55, 0.65, 2);
+key.position.set(-3.2, 4.6, 4.2); key.target.position.set(0, 0.3, 0); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.radius = 4;
+scene.add(key, key.target);
+const rim = new THREE.DirectionalLight('#7fb2ff', 2.2); rim.position.set(4, 5, 1.5); scene.add(rim);
+const under = new THREE.PointLight('#8fb7ff', 6, 6, 2); under.position.set(1.4, -2.6, 2.2); scene.add(under);
+const front = new THREE.PointLight('#ffe2c0', 3, 8, 2); front.position.set(0.5, 0.4, 4); scene.add(front);
+
+// ---------- eshik va ilgak ----------
+const door = new THREE.Group(); scene.add(door);
+for (let i = -4; i <= 4; i++) {
+  const p = new THREE.Mesh(new THREE.BoxGeometry(0.6, 9, 0.16), mWood);
+  p.position.set(i * 0.62, 0.5, -0.58 - (i % 2) * 0.01); p.receiveShadow = true;
+  p.material = mWood.clone(); p.material.map = woodTex.clone(); p.material.map.offset.set(rnd(), rnd()); p.material.map.needsUpdate = true;
+  p.material.color = new THREE.Color().setHSL(0.07, 0.25 + rnd() * .15, 0.55 + rnd() * .2);
+  door.add(p);
+}
+for (const y of [-2.2, 3.6]) { const b = new THREE.Mesh(new THREE.BoxGeometry(6, 0.5, 0.12), mWood); b.position.set(0, y, -0.44); b.castShadow = b.receiveShadow = true; door.add(b); }
+const hasp = new THREE.Mesh(new RoundedBoxGeometry(0.62, 1.9, 0.06, 2, 0.03), mSteelDark); hasp.position.set(0, 2.6, -0.47); hasp.castShadow = hasp.receiveShadow = true; scene.add(hasp);
+for (const y of [1.85, 3.35]) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 16), mSteel); s.rotation.x = Math.PI / 2; s.position.set(0, y, -0.42); scene.add(s); }
+const staple = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.065, 16, 40, Math.PI), mSteel);
+staple.rotation.y = -Math.PI / 2; staple.rotation.z = -Math.PI / 2; staple.position.set(0, 2.55, -0.46); staple.castShadow = true; scene.add(staple);
+
+// ---------- qulf ----------
+const lock = new THREE.Group(); scene.add(lock);
+const BW = 2.0, BH = 1.6, BD = 0.8, N = 9, ph = BH / N;
+const full = new THREE.Group(), back = new THREE.Group(), frontH = new THREE.Group();
+lock.add(full, back, frontH);
+const plateMats = [];
+for (let i = 0; i < N; i++) {
+  const y = -BH / 2 + ph * (i + 0.5);
+  const isB = i === 0;
+  const m = isB ? mSteelDark : mSteel;
+  const a = new THREE.Mesh(new RoundedBoxGeometry(BW, ph - 0.014, BD, 3, 0.05), m); a.position.y = y; a.castShadow = a.receiveShadow = true; full.add(a);
+  const b = new THREE.Mesh(new RoundedBoxGeometry(BW, ph - 0.014, BD / 2, 3, 0.04), m); b.position.set(0, y, -BD / 4); b.castShadow = b.receiveShadow = true; back.add(b);
+  const fm = m.clone(); fm.transparent = true; plateMats.push(fm);
+  const f = new THREE.Mesh(new RoundedBoxGeometry(BW, ph - 0.014, BD / 2, 3, 0.04), fm); f.position.set(0, y, BD / 4); f.castShadow = true; frontH.add(f);
+}
+// tagidagi kalit teshigi va kichik teshik
+const KX = -0.25, HX = 0.6, BY = -BH / 2;
+function bottomFeatures(parent) {
+  const plug = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.02, 40), mBrass); plug.position.set(KX, BY - 0.002, 0); parent.add(plug);
+  const slot = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.3), mHole); slot.position.set(KX, BY - 0.006, 0.02); parent.add(slot);
+  const slot2 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.03, 0.05), mHole); slot2.position.set(KX + 0.03, BY - 0.006, -0.07); parent.add(slot2);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 12, 32), mSteel); ring.rotation.x = Math.PI / 2; ring.position.set(HX, BY - 0.006, 0); parent.add(ring);
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.03, 28), mHole); hole.position.set(HX, BY - 0.004, 0); parent.add(hole);
+}
+bottomFeatures(full);
+const bottomCut = new THREE.Group(); back.add(bottomCut); bottomFeatures(bottomCut);
+// kishan (shackle)
+const SR = 0.65, ST = 0.14, LEGL = 1.1;
+const shackle = new THREE.Group(); lock.add(shackle);
+const arc = new THREE.Mesh(new THREE.TorusGeometry(SR, ST, 24, 64, Math.PI), mSteel); arc.position.y = BH / 2 + LEGL; arc.castShadow = true; shackle.add(arc);
+for (const [x, d] of [[-SR, 0.7], [SR, 0.45]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(ST, ST, LEGL + d, 24), mSteel); l.position.set(x, BH / 2 + LEGL / 2 - d / 2, 0); l.castShadow = true; shackle.add(l); }
+// ichki qism (kesimda)
+const inner = new THREE.Group(); back.add(inner);
+const cutFace = new THREE.Mesh(new THREE.BoxGeometry(BW - 0.1, BH - 0.06, 0.02), mCut); cutFace.position.z = 0.0; inner.add(cutFace);
+const cavity = new THREE.Mesh(new THREE.BoxGeometry(BW - 0.3, 0.62, 0.02), new THREE.MeshStandardMaterial({ color: '#15181d', roughness: .8, metalness: .3 })); cavity.position.set(0, BY + 0.38, 0.012); inner.add(cavity);
+const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.0, 32, 1, false, -Math.PI / 2, Math.PI), mBrass); cyl.position.set(KX, BY + 0.5, 0.01); inner.add(cyl);
+const keyCut = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.85, 0.02), mHole); keyCut.position.set(KX, BY + 0.43, 0.25); inner.add(keyCut);
+const pinMats = [];
+const pinYs = [-0.58, -0.4, -0.22, -0.04];
+pinYs.forEach((py, i) => {
+  const kp = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.2 + (i % 2) * 0.06, 20), mBrass.clone()); kp.rotation.z = Math.PI / 2; kp.position.set(KX + 0.34, py, 0.06); inner.add(kp);
+  const dp = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.14, 20), mSteel.clone()); dp.rotation.z = Math.PI / 2; dp.position.set(KX + 0.53 + (i % 2) * 0.03, py, 0.06); inner.add(dp);
+  const sp = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.012, 6, 16), mSpring);
+  for (let k = 0; k < 4; k++) { const s = sp.clone(); s.rotation.y = Math.PI / 2; s.position.set(KX + 0.66 + k * 0.045, py, 0.06); inner.add(s); }
+  pinMats.push({ m: kp.material, base: new THREE.Color('#d9a94a'), w: i < 2 ? 1 : 0.55 }, { m: dp.material, base: new THREE.Color('#cdd3db'), w: i < 2 ? 1 : 0.5 });
+});
+// kishan oyoqlari ichkarida
+for (const [x, d] of [[-SR, 0.62], [SR, 0.38]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(ST, ST, d, 24, 1, false, -Math.PI / 2, Math.PI), mSteel); l.position.set(x, BH / 2 - d / 2, 0.01); inner.add(l); }
+// suv, muz
+const WMAX = 0.5;
+const water = new THREE.Mesh(new THREE.BoxGeometry(BW - 0.32, 1, 0.34), mWater); water.position.set(0, 0, 0.17); inner.add(water);
+const surf = new THREE.Mesh(new THREE.BoxGeometry(BW - 0.32, 0.012, 0.34), new THREE.MeshBasicMaterial({ color: '#9fd8ff', transparent: true, opacity: 0.9 })); inner.add(surf);
+const iceBits = new THREE.Group(); inner.add(iceBits);
+for (let i = 0; i < 40; i++) { const b = new THREE.Mesh(new THREE.OctahedronGeometry(0.03 + rnd() * 0.05, 0), mIce); b.position.set(-0.8 + rnd() * 1.6, BY + 0.06 + rnd() * 0.4, 0.05 + rnd() * 0.3); b.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); b.userData.d = rnd() * 0.25; iceBits.add(b); }
+// tiqin (gipotetik)
+const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.16, 24), mRed); scene.add(cap);
+// tomchilar
+const drops = []; const dropGeo = new THREE.SphereGeometry(0.026, 16, 12);
+for (let i = 0; i < 40; i++) { const d = new THREE.Mesh(dropGeo, mDrop); d.visible = false; scene.add(d); drops.push(d); }
+// oqim strelkalari
+const arrows = []; const chev = new THREE.Shape(); chev.moveTo(-0.07, 0.04); chev.lineTo(0, -0.03); chev.lineTo(0.07, 0.04); chev.lineTo(0.07, 0.0); chev.lineTo(0, -0.07); chev.lineTo(-0.07, 0.0); chev.closePath(); const arrGeo = new THREE.ShapeGeometry(chev); const mArr = new THREE.MeshBasicMaterial({ color: '#bfe6ff', transparent: true, depthTest: false });
+for (let i = 0; i < 8; i++) { const a = new THREE.Mesh(arrGeo, mArr); a.renderOrder = 5; a.visible = false; scene.add(a); arrows.push(a); }
+// moydon
+const can = new THREE.Group(); scene.add(can);
+const canBody = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.75, 40), mCan); canBody.castShadow = true; can.add(canBody);
+const canTop = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), mCan); canTop.position.y = 0.375; canTop.scale.y = 0.45; can.add(canTop);
+const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.05, 1.5, 16), mBrass); can.add(spout);
+const oilDrop = new THREE.Mesh(new THREE.SphereGeometry(0.05, 20, 14), mOil); scene.add(oilDrop);
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,190,80,1)'); gr.addColorStop(1, 'rgba(255,150,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(glow);
+// yomg'ir
+const RN = 700; const rainGeo = new THREE.BoxGeometry(0.006, 0.26, 0.006);
+const rain = new THREE.InstancedMesh(rainGeo, new THREE.MeshBasicMaterial({ color: '#d6e8ff', transparent: true, opacity: 0.32, depthWrite: false }), RN); scene.add(rain);
+const R0 = []; for (let i = 0; i < RN; i++) R0.push([-3 + rnd() * 6, rnd() * 9, -0.3 + rnd() * 3.6, 5 + rnd() * 3]);
+const dm = new THREE.Object3D();
+// tepadagi tomchilar (kishan teshigiga kiradi)
+const topDrops = []; for (let i = 0; i < 10; i++) { const d = new THREE.Mesh(dropGeo, mDrop); scene.add(d); topDrops.push(d); }
+
+// ---------- postprotsess ----------
+const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, cam));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.22, 0.45, 0.9); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---------- kamera yo'li (vaqtga bog'langan Hermite) ----------
+const K = [
+  [0.0, [0.84, -1.3, 0.56], [0.6, -0.8, 0.0]],
+  [1.1, [1.15, -1.95, 1.35], [0.5, -0.72, 0]],
+  [2.45, [2.86, -4.8, 6.56], [0.2, 0.08, 0]],
+  [3.75, [2.4, -4.75, 6.9], [0.05, 0.12, 0]],
+  [4.7, [0.55, 3.25, 3.9], [-0.35, 0.95, 0]],
+  [5.4, [0.95, 1.8, 6.2], [0.0, 0.1, 0]],
+  [6.2, [0.75, 0.45, 6.15], [0.05, -0.18, 0]],
+  [7.4, [0.4, -0.05, 4.9], [0.1, -0.3, 0]],
+  [8.8, [0.2, -0.12, 4.7], [0.0, -0.34, 0]],
+  [9.8, [1.45, -1.9, 4.9], [0.4, -0.95, 0]],
+  [10.8, [1.75, -2.6, 4.6], [0.5, -1.25, 0]],
+  [11.8, [1.9, -2.85, 2.6], [0.55, -0.95, 0]],
+  [12.9, [1.45, -2.15, 1.75], [0.6, -0.86, 0]],
+  [13.95, [0.86, -1.3, 0.6], [0.6, -0.8, 0]],
+  [15.2, [0.82, -1.26, 0.54], [0.6, -0.8, 0]],
+];
+function herm(t, idx) {
+  if (t <= K[0][0]) return K[0][idx]; const n = K.length; if (t >= K[n - 1][0]) return K[n - 1][idx];
+  let i = 0; while (K[i + 1][0] < t) i++;
+  const t0 = K[i][0], t1 = K[i + 1][0], h = t1 - t0, s = (t - t0) / h;
+  const tan = (j) => { if (j <= 0 || j >= n - 1) return [0, 0, 0]; const a = K[j - 1], b = K[j + 1]; return [0, 1, 2].map((c) => (b[idx][c] - a[idx][c]) / (b[0] - a[0]) * 0.85); };
+  const m0 = tan(i), m1 = tan(i + 1), p0 = K[i][idx], p1 = K[i + 1][idx];
+  const h00 = 2 * s ** 3 - 3 * s ** 2 + 1, h10 = s ** 3 - 2 * s ** 2 + s, h01 = -2 * s ** 3 + 3 * s ** 2, h11 = s ** 3 - s ** 2;
+  return [0, 1, 2].map((c) => h00 * p0[c] + h10 * h * m0[c] + h01 * p1[c] + h11 * h * m1[c]);
+}
+const tmpV = new THREE.Vector3();
+const anchors = { top: new THREE.Vector3(-SR, BH / 2 + 0.05, 0.12), hole: new THREE.Vector3(HX, BY - 0.02, 0), keyway: new THREE.Vector3(KX, BY - 0.02, 0), pins: new THREE.Vector3(KX + 0.45, -0.4, 0.06), water: new THREE.Vector3(-0.45, BY + 0.3, 0.2) };
+function P(name) { const v = anchors[name]; if (!v) return null; tmpV.copy(v).project(cam); if (tmpV.z > 1) return null; return { x: (tmpV.x * 0.5 + 0.5) * W, y: (-tmpV.y * 0.5 + 0.5) * H }; }
+
+// ---------- vaqt ----------
+function setT(t) {
+  const p = herm(t, 1), q = herm(t, 2);
+  const hx = Math.sin(t * 1.7) * 0.006 + Math.sin(t * 3.1) * 0.003, hy = Math.cos(t * 1.3) * 0.005;
+  cam.position.set(p[0] + hx, p[1] + hy, p[2]); cam.lookAt(q[0], q[1], q[2]);
+  cam.fov = 36; cam.updateProjectionMatrix();
+  // yengil tebranish (qulf ilgakda)
+  lock.rotation.z = Math.sin(t * 1.1) * 0.012; lock.position.y = 0;
+  // kesim: 5.35 da ochiladi, 10.9 da yopiladi
+  const open = ramp(t, 5.3, 5.95) * (1 - ramp(t, 10.85, 11.45));
+  const cutOn = open > 0.001;
+  full.visible = !cutOn; back.visible = frontH.visible = cutOn;
+  const e = eo(open);
+  frontH.position.set(2.9 * e, 0.15 * e, 0.9 * e); frontH.rotation.y = -0.5 * e;
+  plateMats.forEach((m) => (m.opacity = 1 - sm((open - 0.55) / 0.45)));
+  frontH.visible = cutOn && open < 0.999;
+  // tiqin (gipotetik)
+  const capIn = eo((t - 5.45) / 0.35), capOff = cl((t - 9.15) / 0.6);
+  cap.visible = t > 5.45 && t < 9.8;
+  cap.position.set(HX + capOff * 0.5, BY - 0.07 - (1 - capIn) * 0.4 - capOff * capOff * 2.2, capOff * 0.3); cap.rotation.z = capOff * 4;
+  cap.scale.setScalar(0.4 + 0.6 * capIn);
+  // suv sathi
+  const lvl = WMAX * (ramp(t, 5.7, 6.75) * (1 - ramp(t, 9.45, 10.45)));
+  water.visible = lvl > 0.005 && cutOn; water.scale.y = Math.max(lvl, 0.001); water.position.y = BY + 0.04 + lvl / 2; surf.visible = water.visible; surf.position.set(0, BY + 0.04 + lvl, 0.17);
+  // muzlash
+  const fz = ramp(t, 7.85, 8.55) * (1 - ramp(t, 9.15, 9.5));
+  mWater.color.set('#2f8fff').lerp(new THREE.Color('#a9dcff'), fz); mWater.opacity = 0.55 + 0.2 * fz; mWater.emissive.set('#0a3a80').lerp(new THREE.Color('#1d5a8f'), fz); surf.material.color.set('#9fd8ff').lerp(new THREE.Color('#ffffff'), fz);
+  iceBits.children.forEach((b) => { const k = cl((fz - b.userData.d) / 0.6); b.visible = k > 0.01 && cutOn; b.scale.setScalar(k); });
+  // zang
+  const rs = ramp(t, 6.76, 7.2) * (1 - ramp(t, 9.6, 10.3));
+  pinMats.forEach((o) => { o.m.color.copy(o.base).lerp(RUST, rs * o.w); o.m.roughness = 0.28 + 0.6 * rs * o.w; o.m.metalness = 1 - 0.6 * rs * o.w; });
+  // tomchilar: tepaga tushadi (4.0–5.4), ichkarida oqib tushadi (5.4–6.6), teshikdan chiqadi (9.5–11)
+  topDrops.forEach((d, i) => {
+    const st = 3.95 + i * 0.13; const u = (t - st) / 0.55; d.scale.setScalar(2.2); d.visible = u > 0 && u < 1 && t < 5.5;
+    const side = i % 2 ? SR : -SR; const x0 = side + (i % 3 - 1) * 0.12;
+    d.position.set(x0 + (side - x0) * u, BH / 2 + 0.9 * (1 - u) * (1 - u) + 0.04, 0.12 * (1 - u));
+  });
+  let di = 0;
+  drops.forEach((d) => (d.visible = false));
+  if (t > 5.45 && t < 6.8) for (let i = 0; i < 12; i++) { const st = 5.45 + i * 0.1; const u = (t - st) / 0.5; if (u < 0 || u > 1 || di >= drops.length) continue; const d = drops[di++]; d.visible = true; const side = i % 2 ? SR : -SR; d.position.set(side + 0.02, BH / 2 - 0.1 - u * u * (BH - 0.2 - 0.05), 0.2); d.scale.set(1, 1.5, 1); }
+  if (t > 9.5 && t < 11.4) for (let i = 0; i < 16; i++) { const st = 9.5 + i * 0.1; const u = (t - st); if (u < 0 || u > 0.75 || di >= drops.length) continue; const d = drops[di++]; d.visible = true; d.position.set(HX + Math.sin(i) * 0.01, BY - 0.04 - 4.9 * u * u, 0.0); d.scale.set(0.9, 1 + 3 * u, 0.9); }
+  arrows.forEach((a, i) => { const u = ((t - 9.5) * 1.4 + i / arrows.length) % 1; const on = t > 9.5 && t < 10.9 && cutOn; a.visible = on; const lane = i % 2; a.position.set(lane ? HX - 0.5 + u * 0.48 : HX, lane ? BY + 0.2 - u * 0.05 : BY + 0.35 - u * 0.75, 0.38); a.rotation.z = lane ? Math.PI / 2 : 0; a.scale.setScalar(sm(u * 4) * (1 - sm((u - 0.8) * 5))); });
+  // moydon
+  const ci = eo((t - 11.2) / 0.9), co = sm((t - 13.55) / 0.6);
+  can.visible = t > 11.2 && t < 14.2;
+  const tip = new THREE.Vector3(HX, BY - 0.06, 0.02);
+  const base = new THREE.Vector3(1.75, -2.3, 0.45);
+  const off = new THREE.Vector3(1.4, -1.0, 0.4).multiplyScalar(1 - ci + co);
+  can.position.copy(base).add(off);
+  const tipW = tip.clone().add(off);
+  const top = new THREE.Vector3(0, 0.45, 0).add(can.position);
+  const dir = tipW.clone().sub(top); const len = dir.length();
+  spout.position.copy(top.clone().add(tipW).multiplyScalar(0.5)).sub(can.position);
+  spout.scale.set(1, len / 1.5, 1); spout.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  const ou = cl((t - 12.4) / 0.4); oilDrop.visible = t > 12.35 && t < 12.85; oilDrop.position.copy(tip).add(new THREE.Vector3(0, ou * 0.06, 0)); oilDrop.scale.set(1, 1 + 0.6 * Math.sin(ou * 3.14), 1);
+  const gl = cl((t - 12.75) / 0.2) * (1 - cl((t - 13.5) / 0.4)); glow.visible = gl > 0.01; glow.position.set(HX, BY - 0.03, 0.06); glow.scale.setScalar(0.16 * gl + 0.04); glow.material.opacity = 0.85 * gl;
+  // yomg'ir
+  for (let i = 0; i < RN; i++) { const r = R0[i]; let y = r[1] - r[3] * t * 0.9; y = ((y % 9) + 9) % 9 - 3.5; dm.position.set(r[0] + y * 0.03, y, r[2]); dm.rotation.z = 0.03; dm.scale.setScalar(dm.position.distanceTo(cam.position) < 1.6 ? 0 : 1); dm.updateMatrix(); rain.setMatrixAt(i, dm.matrix); }
+  rain.instanceMatrix.needsUpdate = true;
+  composer.render();
+  OV.update(t, P);
+}
+window.setT = setT;
+OV.init(window.STORY);
+document.fonts.ready.then(() => { setT(0); window.READY = true; });
+</script></body></html>

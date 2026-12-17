@@ -1,0 +1,62 @@
+@import url(node_modules/@fontsource/fraunces/900.css);@import url(node_modules/@fontsource/fraunces/900-italic.css);
+@import url(node_modules/@fontsource/dm-serif-display/400.css);@import url(node_modules/@fontsource/dm-serif-display/400-italic.css);
+@import url(node_modules/@fontsource/inter/700.css);@import url(node_modules/@fontsource/inter/800.css);
+@import url(node_modules/@fontsource/inter-tight/800.css);@import url(node_modules/@fontsource/inter-tight/900.css);
+@import url(node_modules/@fontsource/manrope/800.css);@import url(node_modules/@fontsource/jetbrains-mono/700.css);
+@import url(node_modules/@fontsource/fredoka/700.css);
+html,body{margin:0;background:#000}
+.c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#111}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sh{position:absolute;left:0;right:0;top:0;height:900px}
+.vg{position:absolute;inset:0;box-shadow:inset 0 0 260px rgba(0,0,0,.55)}
+.k{position:absolute;left:72px;top:330px;font:700 30px/1 'JetBrains Mono';letter-spacing:.16em}
+.k span{display:inline-block;width:52px;height:5px;vertical-align:middle;margin-right:18px;border-radius:3px}
+.h{position:absolute;left:68px;right:68px;top:386px}
+.h span{display:block}
+.chip{display:inline-block;margin-top:34px;font:800 52px/1 Inter;border-radius:18px;padding:16px 26px 20px}
+/* MULTIK — andoza */
+.mk .sh{background:linear-gradient(rgba(8,14,24,.78),rgba(8,14,24,.5) 70%,rgba(8,14,24,0))}
+.mk .k{color:#FFC857}.mk .k span{background:#FFC857}
+.mk .h{font:900 128px/1.02 Fraunces;color:#fff;letter-spacing:-.015em;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.mk .h i{font-style:italic;color:#FFC857}
+/* QURILISH — dengiz ko'ki + xavfsizlik to'q sarig'i, DM Serif */
+.qg .sh{background:linear-gradient(rgba(6,18,34,.86),rgba(6,18,34,.58) 68%,rgba(6,18,34,0))}
+.qg .k{color:#FF8A3D}.qg .k span{background:#FF8A3D}
+.qg .h{font:400 136px/1.0 'DM Serif Display';color:#F4EFE6;letter-spacing:-.01em;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.qg .h i{font-style:italic;color:#FF8A3D}
+.qg .chip{background:#FF8A3D;color:#0B1A2C;font-family:'Inter Tight'}
+/* AVTOMOBIL — yo'l belgisi: sariq + qora, Inter Tight */
+.av .sh{background:linear-gradient(rgba(10,12,16,.86),rgba(10,12,16,.6) 66%,rgba(10,12,16,0))}
+.av .k{color:#FFC400}.av .k span{background:#FFC400}
+.av .h{font:900 124px/1.0 'Inter Tight';color:#fff;letter-spacing:-.025em;text-shadow:0 6px 28px rgba(0,0,0,.5)}
+.av .h b{color:#111;background:#FFC400;border-radius:14px;padding:0 18px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:900}
+.av .chip{background:#E5352B;color:#fff;font-family:'Inter Tight'}
+/* TEXNIKA — yorug' katalog: iliq oq, qora matn, yashil/qizil urg'u */
+.tx{background:#EFE9DF}
+.tx .sh{background:linear-gradient(rgba(239,233,223,.97),rgba(239,233,223,.85) 72%,rgba(239,233,223,0))}
+.tx .k{color:#1F7A4D}.tx .k span{background:#1F7A4D}
+.tx .h{font:900 132px/0.98 'Inter Tight';color:#16181B;letter-spacing:-.035em}
+.tx .h i{font:italic 400 140px/0.98 'DM Serif Display';color:#D4442E;letter-spacing:-.01em}
+.tx .chip{background:#16181B;color:#EFE9DF;font-family:'Inter Tight'}
+/* INGLIZ TILI — ibora kartasi: inglizcha ibora katta, o'zbekcha ma'nosi italik */
+.en{background:radial-gradient(120% 80% at 50% 30%,#1D3B53,#0B1622)}
+.en .sh{background:none}
+.en .k{color:#3DDC97}.en .k span{background:#3DDC97}
+.en .h{font:700 150px/1.0 Fredoka;color:#fff;letter-spacing:-.01em}
+.en .h .q{color:#3DDC97}
+.en .h i{display:block;margin-top:30px;font:italic 400 92px/1.08 'DM Serif Display';color:#C9D6E2}
+.en .chip{background:#FF6B5E;color:#fff}
+.chip{letter-spacing:0!important}
+.av .h{line-height:1.13}
+.av .h b{padding:0 18px 10px}
+.hero{position:absolute;transform-origin:0 0}
+.en3 .sh{background:linear-gradient(rgba(8,20,32,.80),rgba(8,20,32,.5) 66%,rgba(8,20,32,0))}
+.en3 .k{color:#3DDC97}.en3 .k span{background:#3DDC97}
+.en3 .h{font:700 132px/1.0 Fredoka;color:#fff;text-shadow:0 6px 28px rgba(0,0,0,.45)}
+.en3 .h .q{color:#3DDC97}
+.en3 .h i{display:block;margin-top:22px;font:italic 400 84px/1.08 'DM Serif Display';color:#E6EEF5}
+.bub{position:absolute;font:700 50px/1.15 Fredoka;color:#0B1622;background:#fff;border-radius:34px;padding:22px 30px 26px;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.bub::after{content:"";position:absolute;bottom:-26px;border:18px solid transparent;border-top:28px solid #fff;border-bottom:0}
+.bub.l::after{left:70px}.bub small{display:block;font:italic 400 36px/1.1 'DM Serif Display';color:#4A5A6A;margin-top:8px}
+.en3 .chip{background:#FF6B5E;color:#fff}
+.c .h{right:60px}

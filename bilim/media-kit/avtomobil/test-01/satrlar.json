@@ -1,0 +1,10 @@
+[
+ {"matn": "Svetofor qizil. Qaysi mashina jarima oladi?", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.4},
+ {"matn": "Javobni izohga yozing.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.4},
+ {"matn": "To'g'ri javob — birinchi mashina.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.4},
+ {"matn": "Qizil chiroqda mashinaning old qismi to'xtash chizig'idan o'tmasligi kerak.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.4},
+ {"matn": "Bu mashina esa piyodalar yo'lida turibdi.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.4},
+ {"matn": "Kamera buni o'zi qayd etadi: 220 000 so'm jarima.", "aytilishi": "Kamera buni o'zi qayd etadi: ikki yuz yigirma ming so'm jarima.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.4},
+ {"matn": "Ikkinchi va uchinchi mashina to'g'ri: chiziq oldida to'xtagan.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.4},
+ {"matn": "Keyingi savol — dushanba kuni. Saqlab qo'ying.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.4}
+]

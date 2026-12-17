@@ -1,0 +1,29 @@
+// Ingliz tili — umumiy vaqt jadvali va matn qatlami (real surat va chizilgan sahna uchun bir xil)
+const T = { b1: 0.25, b1e: 1.63, c1: 1.8, c1e: 2.87, x: 2.9, uz1: 3.05, c2: 5.85, c2e: 7.51, ok: 7.5, b2: 7.6, b2e: 8.09, uz3: 8.25, dur: 10.6 }; window.T = T;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), eo = (x) => { x = cl(x); return 1 - Math.pow(1 - x, 3); }, back = (x) => { x = cl(x); const c = 1.8; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }, win = (t, a, b, fi = 0.18, fo = 0.15) => cl((t - a) / fi) * cl((b - t) / fo);
+window.U = { cl, eo, back, win };
+function mk(cls, html, st) { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; if (st) e.style.cssText = st; e.style.opacity = 0; document.getElementById('ov').appendChild(e); return e; }
+const type = (el, full, u) => { const n = Math.round(full.length * cl(u)); if (el._n !== n) { el._n = n; el.textContent = full.slice(0, n); } };
+window.addEventListener('DOMContentLoaded', async () => {
+  const C = window.CFG; mk('grad', '').style.opacity = 1;
+  const chip = mk('chip', 'KAFEDA · A2');
+  const heads = [[0, T.x, 'Kofe so‘rayapsiz…'], [T.x, T.c2 - 0.1, 'Bunday <b class="r">demang</b>'], [T.c2 - 0.1, T.uz3 - 0.05, 'Bunday <b class="g">deng</b>'], [T.uz3 - 0.05, 99, 'Qolipni <b class="g">saqlang</b>']].map(([a, b, h]) => ({ a, b, e: mk('h', h) }));
+  const bb = mk('bub b', '<span class="t"></span>', typeof C.bpos === 'string' ? C.bpos : 'max-width:390px;font-size:50px;padding:26px 30px 28px'), bx = mk('bub x', '<span class="tag r">✗ QO‘POL</span><span class="t"></span><small>«Menga kofe bering»</small>', typeof C.cpos === 'string' ? C.cpos : `left:${C.cpos.x}px;top:${C.cpos.y}px`), bo = mk('bub ok', '<span class="tag g">✓ TABIIY</span><span class="t"></span><small>«Kofe olsam bo‘ladimi?»</small>', typeof C.cpos === 'string' ? C.cpos : `left:${C.cpos.x}px;top:${C.cpos.y}px`);
+  // MATN ZONASI (2026-11-26): pufakcha yuzni yopmaydi — yuz yonida (o'ng/chap) yoki ostida; tomon pufakcha paydo bo'lgan paytda bir marta tanlanadi
+  const ZT = 640, ZB = 1440, ZL = 48, ZR = 1032;
+  const variant = (F, w, h, g = 28) => { const top = Math.min(ZB - h, Math.max(ZT, (F.y0 + F.y1) / 2 - h * 0.6)); return [{ k: 'o', x: F.x1 + g, y: top }, { k: 'c', x: F.x0 - g - w, y: top }, { k: 'p', x: Math.min(ZR - w, Math.max(ZL, (F.x0 + F.x1) / 2 - w / 2)), y: Math.min(ZB - h, F.y1 + g) }]; };
+  const sigadi = (c, w, h) => c.x >= ZL && c.x + w <= ZR && c.y >= ZT && c.y + h <= ZB;
+  const tomon = {}; const joyla = (el, kalit, t0, t) => { if (!window.BGAT || !C.yuz) return; const w = el.offsetWidth, h = el.offsetHeight; if (!tomon[kalit]) { const F0 = window.BGAT(t0, T).yuz; tomon[kalit] = (variant(F0, w, h).find((c) => sigadi(c, w, h)) || { k: 'p' }).k; } const c = variant(window.YUZ, w, h).find((v) => v.k === tomon[kalit]); el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; el.style.transformOrigin = c.k === 'o' ? '0% 60%' : c.k === 'c' ? '100% 60%' : '50% 0%'; el.style.borderRadius = c.k === 'o' ? '10px 44px 44px 44px' : c.k === 'c' ? '44px 10px 44px 44px' : '10px 44px 44px 44px'; };
+  const dim = mk('dim', ''), pat = mk('pat', 'Can I get <u>&nbsp;</u>, please?'), chips = mk('chips', '<i>a tea<small>choy</small></i><i>the bill<small>hisob</small></i><i>some water<small>suv</small></i>'), cta = mk('cta', 'Izohga o‘z gapingizni yozing.');
+  await Promise.all(['600 30px Inter', '700 30px Inter', '800 30px Inter', '900 30px Inter', '700 30px "JetBrains Mono"'].map((f) => document.fonts.load(f))); await document.fonts.ready; if (window.BGREADY) await window.BGREADY;
+  window.setT = (t) => {
+    window.BG(t, T);
+    chip.style.opacity = win(t, 0.05, 99, 0.2);
+    heads.forEach((h) => { h.e.style.opacity = h.a === 0 ? cl((h.b - t) / 0.1) : win(t, h.a, h.b, 0.14, 0.1); h.e.style.transform = `translateY(${h.a === 0 ? 0 : (1 - eo((t - h.a) / 0.3)) * 28}px)`; });
+    const sure = t >= T.b2; if (typeof C.bpos !== 'string') { bb.querySelector('.t').textContent = sure ? 'Sure!' : 'Hi! What can I get you?'; joyla(bb, sure ? 'b2' : 'b1', sure ? T.b2 : T.b1, t); } bb.style.opacity = sure ? win(t, T.b2, T.uz3 - 0.05, 0.1) : win(t, T.b1 - 0.05, T.c2 - 0.3, 0.12, 0.2) * (t > T.x ? 0.55 : 1); bb.style.transform = `scale(${back((t - (sure ? T.b2 : T.b1) + 0.05) / 0.28)})`; type(bb.querySelector('.t'), sure ? 'Sure!' : 'Hi! What can I get you?', sure ? (t - T.b2) / 0.3 : (t - T.b1) / (T.b1e - T.b1 - 0.2));
+    bx.style.opacity = win(t, T.c1 - 0.05, T.c2 - 0.12, 0.1, 0.12); const sh = t > T.x && t < T.x + 0.45 ? Math.sin((t - T.x) * 60) * 14 * (1 - (t - T.x) / 0.45) : 0; bx.style.transform = `translateX(${sh}px) rotate(${-1.5 * cl((t - T.x) / 0.2)}deg) scale(${back((t - T.c1 + 0.05) / 0.28)})`; type(bx.querySelector('.t'), 'Give me coffee.', (t - T.c1) / (T.c1e - T.c1 - 0.15)); bx.classList.toggle('bad', t >= T.x); bx.querySelector('.tag').style.transform = `rotate(4deg) scale(${back((t - T.x) / 0.25)})`; bx.querySelector('small').style.opacity = cl((t - T.x - 0.2) / 0.25) * 0.75;
+    bo.style.opacity = win(t, T.c2 - 0.05, T.uz3 - 0.05, 0.1, 0.12); bo.style.transform = `scale(${back((t - T.c2 + 0.05) / 0.28) * (1 + 0.05 * (t > T.ok ? 1 - eo((t - T.ok) / 0.3) : 0))})`; type(bo.querySelector('.t'), 'Can I get a coffee, please?', (t - T.c2) / (T.c2e - T.c2 - 0.25)); bo.querySelector('.tag').style.transform = `rotate(4deg) scale(${back((t - T.ok) / 0.25)})`; bo.querySelector('small').style.opacity = cl((t - T.ok - 0.1) / 0.25) * 0.8;
+    const e = eo((t - T.uz3 + 0.05) / 0.4); dim.style.opacity = e * 0.62; pat.style.opacity = e; pat.style.transform = `translateY(${(1 - e) * 60}px)`; [...chips.children].forEach((c, i) => { c.style.transform = `scale(${back((t - T.uz3 - 0.35 - i * 0.14) / 0.3)})`; }); chips.style.opacity = cl((t - T.uz3 - 0.3) / 0.1); cta.style.opacity = cl((t - T.uz3 - 0.95) / 0.3);
+  };
+  window.setT(0); window.READY = true;
+});

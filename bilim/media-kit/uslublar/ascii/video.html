@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../shriftlar/../shriftlar/shrift.css"></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// USLUB: «ASCII matn-grafika» — butun kadr belgilar to'ridan: tasvir yorug'lik zichligi belgilarga aylanadi, matn «dekodlanadi».
+const c = document.getElementById('c'), x = c.getContext('2d');
+const CW = 18, CH = 30, COLS = 60, ROWS = 64;
+const RAMP = " .`:-=+*%#@";
+const BG = '#0b0b0a', INK = [216, 212, 200], AMB = [255, 176, 0], RED = [255, 77, 61], DIM = [90, 88, 80];
+const SUB = [[0.3, 2.46, 'Sariq chiroq yondi…'], [2.96, 5.4, 'Siz esa chorrahaga yetib qoldingiz.'], [5.65, 8.33, 'Xo‘sh — to‘xtaysizmi, o‘tib ketasizmi?']];
+const hash = (a, b) => { let h = a * 374761393 + b * 668265263; h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) >>> 0) / 4294967295; };
+const cl = (v) => Math.max(0, Math.min(1, v));
+const ease = (k) => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
+// Katta matn → past aniqlikdagi niqob (har katak = bitta belgi)
+const off = document.createElement('canvas'); off.width = COLS; off.height = ROWS; const ox = off.getContext('2d', { willReadFrequently: true });
+const kesh = {};
+function niqob(qatorlar, y0, h, kalit) {
+  if (kesh[kalit]) return kesh[kalit];
+  ox.clearRect(0, 0, COLS, ROWS); ox.fillStyle = '#fff'; ox.textAlign = 'center'; ox.textBaseline = 'middle';
+  qatorlar.forEach((t, i) => { let fs = h; ox.font = `800 ${fs}px JBM`; while (ox.measureText(t).width > COLS - 4 && fs > 4) { fs -= 0.5; ox.font = `800 ${fs}px JBM`; } ox.fillText(t, COLS / 2, y0 + i * h * 1.05); });
+  const d = ox.getImageData(0, 0, COLS, ROWS).data; const m = new Float32Array(COLS * ROWS);
+  for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] / 255;
+  return (kesh[kalit] = m);
+}
+const hi = document.createElement('canvas'); hi.width = 1080; hi.height = 1920; const hx = hi.getContext('2d', { willReadFrequently: true });
+const FW = 13, FH = 20, FC = Math.floor(1080 / FW), FR = Math.floor(1920 / FH);
+const hkesh = {};
+// sarlavha: [[matn, y, o'lcham, rang]] → mayda katakli niqob
+function sarlavha(kalit, qatorlar) {
+  if (hkesh[kalit]) return hkesh[kalit];
+  hx.clearRect(0, 0, 1080, 1920); hx.textAlign = 'center'; hx.textBaseline = 'middle';
+  const m = new Uint8Array(FC * FR);
+  qatorlar.forEach(([t, y, fs, mw], k) => {
+    hx.clearRect(0, 0, 1080, 1920);
+    let f = fs; hx.font = `800 ${f}px JBM`; while (hx.measureText(t).width > (mw || 980) && f > 20) { f -= 4; hx.font = `800 ${f}px JBM`; }
+    hx.fillStyle = '#fff'; hx.fillText(t, 540, y);
+    const d = hx.getImageData(0, 0, 1080, 1920).data;
+    for (let j = 0; j < FR; j++) for (let i = 0; i < FC; i++) { const px = Math.floor((i + 0.5) * FW), py = Math.floor((j + 0.5) * FH); if (d[(py * 1080 + px) * 4 + 3] > 110) m[j * FC + i] = k + 1; }
+  });
+  return (hkesh[kalit] = m);
+}
+function chizSarlavha(t, kalit, qatorlar, ranglar, dt) {
+  const m = sarlavha(kalit, qatorlar);
+  x.font = '800 19px JBM'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (let j = 0; j < FR; j++) for (let i = 0; i < FC; i++) {
+    const k = m[j * FC + i]; if (!k) continue;
+    const kech = hash(i * 3, j * 5) * 0.5;
+    const col = ranglar[k - 1] || INK;
+    let ch = dt < kech + 0.1 ? RAMP[1 + Math.floor(hash(i, j + Math.floor(t * 30)) * 9)] : (hash(i, j) > 0.5 ? '#' : '@');
+    const a = dt < kech + 0.1 ? 0.55 : 1;
+    x.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${a})`;
+    x.fillText(ch, (i + 0.5) * FW, (j + 0.5) * FH);
+  }
+  return m;
+}
+const ostida = (m, i, j) => { if (!m) return false; const fi = Math.floor(((i + 0.5) * CW) / FW), fj = Math.floor(((j + 0.5) * CH) / FH); return m[fj * FC + fi] > 0; };
+function sahna(t) {
+  if (t < 2.75) return 0; if (t < 5.55) return 1; if (t < 8.4) return 2; return 3;
+}
+const BOSH = [0, 2.75, 5.55, 8.4];
+// Maydon: har katak uchun [yorug'lik 0..1, rang]
+function maydon(s, t, i, j) {
+  const px = (i + 0.5) * CW, py = (j + 0.5) * CH;
+  if (s === 0) {
+    // svetofor korpusi
+    const kx = Math.abs(px - 540), ky = py;
+    if (ky > 640 && ky < 1520 && kx < 190) {
+      const chet = (kx > 170 || ky < 660 || ky > 1500);
+      if (chet) return [0.75, INK];
+      const doiralar = [[780, DIM, 0.25], [1080, AMB, 1], [1380, DIM, 0.2]];
+      for (const [cy, col, kuch] of doiralar) {
+        const r = Math.hypot(px - 540, py - cy);
+        if (r < 120) { const p = kuch === 1 ? 0.75 + 0.25 * Math.sin(t * 9) : kuch; return [cl((1 - r / 130) * 1.4) * p + 0.08, col]; }
+      }
+      return [0.05, DIM];
+    }
+    // sariq nur atrofga tarqaladi
+    const g = Math.hypot(px - 540, py - 1080);
+    if (g < 420) return [cl(0.5 - g / 840) * (0.6 + 0.4 * Math.sin(t * 9)), AMB];
+    return [0, INK];
+  }
+  if (s === 1) {
+    const yol = Math.abs(px - 540) < 230 || (py > 820 && py < 1200);
+    if (!yol) return [hash(i, j) > 0.97 ? 0.15 : 0.03, DIM];
+    if (Math.abs(Math.abs(px - 540) - 225) < 9 && (py < 820 || py > 1200)) return [0.7, INK];
+    if (Math.abs(py - 815) < 12 || Math.abs(py - 1205) < 12) { if (Math.abs(px - 540) > 225) return [0.7, INK]; }
+    // piyoda o'tish chiziqlari
+    if (py > 1215 && py < 1330 && Math.abs(px - 540) < 220 && Math.floor(px / 54) % 2 === 0) return [0.85, INK];
+    if (Math.abs(px - 540) < 8 && py > 1330 && Math.floor(py / 60) % 2 === 0) return [0.6, AMB];
+    // mashina yaqinlashadi
+    const k = ease((t - 2.75) / 2.6), my = 1880 - k * 440;
+    if (Math.abs(px - 650) < 70 && Math.abs(py - my) < 120) return [0.95, INK];
+    if (Math.abs(px - 650) < 60 && py > my - 260 && py < my - 120) return [cl(0.5 - (my - 120 - py) / 280), AMB];
+    return [0.22, DIM];
+  }
+  if (s === 2) {
+    const m = niqob(['?'], 34, 34, 'c');
+    const q = m[j * COLS + i];
+    const on = Math.floor((t - 5.55) * 2.4) % 2 === 0;
+    const qutiA = py > 270 && py < 570 && px > 60 && px < 1020;
+    const qutiB = py > 1350 && py < 1650 && px > 60 && px < 1020;
+    const chetA = qutiA && (py < 300 || py > 540 || px < 90 || px > 990), chetB = qutiB && (py < 1380 || py > 1620 || px < 90 || px > 990);
+    if (chetA) return [on ? 0.95 : 0.4, AMB];
+    if (chetB) return [!on ? 0.95 : 0.4, RED];
+    if (q > 0.3) return [0.85 * q, INK];
+    return [hash(i, j + Math.floor(t * 6)) > 0.985 ? 0.3 : 0.02, DIM];
+  }
+  return [hash(i, j + Math.floor(t * 4)) > 0.99 ? 0.25 : 0, DIM];
+}
+window.kadr = (t) => {
+  x.fillStyle = BG; x.fillRect(0, 0, 1080, 1920);
+  const s = sahna(t), dt = t - BOSH[s];
+  const on = Math.floor((t - 5.55) * 2.4) % 2 === 0;
+  const SAR = [
+    ['a', [['SARIQ', 250, 230], ['CHIROQ', 470, 230]], [AMB, AMB]],
+    ['b', [['CHORRAHA', 330, 200]], [INK]],
+    ['c', [['TO‘XTASH', 420, 210, 860], ['O‘TISH', 1500, 210, 860]], [on ? AMB : [140, 100, 30], !on ? RED : [130, 50, 40]]],
+    ['d', [['JAVOB', 780, 250], ['IZOHDA', 1010, 250]], [AMB, AMB]],
+  ][s];
+  const hm = sarlavha(SAR[0], SAR[1]);
+  x.font = '700 26px JBM'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+    if (ostida(hm, i, j)) continue;
+    x.font = '700 26px JBM';
+    let [v, col] = maydon(s, t, i, j);
+    // sahna boshida «dekodlash»: tasodifiy belgilar to'g'ri belgiga aylanadi
+    const kech = hash(i * 7, j * 13) * 0.55, aral = dt < kech + 0.12;
+    let ch;
+    if (aral && v > 0.05) { ch = RAMP[1 + Math.floor(hash(i, j + Math.floor(t * 30)) * (RAMP.length - 1))]; v = Math.max(v * 0.6, 0.35); }
+    else ch = RAMP[Math.min(RAMP.length - 1, Math.floor(v * (RAMP.length - 0.01)))];
+    if (ch === ' ') continue;
+    const a = 0.25 + 0.75 * v;
+    x.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${a})`;
+    x.fillText(ch, (i + 0.5) * CW, (j + 0.5) * CH);
+  }
+  chizSarlavha(t, SAR[0], SAR[1], SAR[2], dt);
+  if (s === 2) { x.font = '800 40px JBM'; x.textAlign = 'left'; x.fillStyle = '#ffb000'; x.fillText('[A]', 104, 250); x.fillStyle = '#ff4d3d'; x.fillText('[B]', 104, 1330); }
+  if (s === 3 && dt > 0.5) { x.font = '700 44px JBM'; x.textAlign = 'center'; x.fillStyle = `rgba(216,212,200,${cl((dt - 0.5) * 3)})`; x.fillText('YHQ · TEST №1 · 2026', 540, 1290); }
+  // subtitr: terminal satri, yozilib boradi
+  const sb = SUB.find(([a, b]) => t >= a - 0.05 && t <= b + 0.35);
+  if (sb) {
+    const n = Math.floor(cl((t - sb[0]) / Math.max(0.6, (sb[1] - sb[0]) * 0.7)) * sb[2].length);
+    const txt = '> ' + sb[2].slice(0, n) + (Math.floor(t * 3) % 2 ? '█' : ' ');
+    x.font = '700 40px JBM'; x.textAlign = 'left';
+    const w = Math.min(1000, x.measureText('> ' + sb[2] + '█').width + 48);
+    x.fillStyle = 'rgba(11,11,10,.86)'; x.fillRect(540 - w / 2, 1700, w, 84);
+    x.strokeStyle = 'rgba(255,176,0,.55)'; x.lineWidth = 2; x.strokeRect(540 - w / 2, 1700, w, 84);
+    x.fillStyle = '#f2efe6'; x.fillText(txt, 540 - w / 2 + 24, 1743);
+  }
+  // nozik CRT vinyetka
+  const g = x.createRadialGradient(540, 960, 500, 540, 960, 1200); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)');
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+};
+document.fonts.load('800 20px JBM').then(() => document.fonts.load('700 20px JBM')).then(() => { window.kadr(0); document.body.dataset.ok = 1; });
+</script></body></html>

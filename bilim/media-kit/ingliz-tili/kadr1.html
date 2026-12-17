@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Nu';font-weight:800;src:url(file:///home/claude/video1/node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2)}
+@font-face{font-family:'Nu';font-weight:900;src:url(file:///home/claude/video1/node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2)}
+@font-face{font-family:'In';font-weight:600;src:url(file:///home/claude/video1/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:'In';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#111;position:relative;font-family:'Nu',sans-serif}
+.abs{position:absolute}
+#fon{left:0;top:0;width:1080px;height:1920px;background:url(fon.jpg) center/cover}
+#g1{left:0;top:0;width:1080px;height:760px;background:linear-gradient(180deg,rgba(12,16,22,.86) 0,rgba(12,16,22,.6) 340px,rgba(12,16,22,0) 620px)}
+#g2{left:0;top:1100px;width:1080px;height:820px;background:linear-gradient(0deg,rgba(12,16,22,.7) 0,rgba(12,16,22,.35) 420px,rgba(12,16,22,0) 820px)}
+.badge{left:64px;top:150px;background:#2EC4B6;color:#0c1f1d;font-weight:900;font-size:38px;letter-spacing:1px;padding:8px 22px 6px;border-radius:14px}
+.hook{left:62px;top:216px;width:960px;font-weight:900;font-size:104px;line-height:1.02;color:#fff;letter-spacing:-1px;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.hook .w{color:#FF6B6B;position:relative;white-space:nowrap}
+/* nutq pufakchalari */
+.bub{background:#fff;border-radius:34px;padding:22px 30px 20px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.bub .en{font-family:'In';font-weight:700;font-size:48px;color:#1F2937;line-height:1.15}
+.bub .uz{font-family:'Nu';font-weight:800;font-size:34px;color:#6b7280;margin-top:6px}
+#b1{left:58px;top:520px;width:650px}
+#b1::after{content:'';position:absolute;right:-26px;top:40px;border-left:44px solid #fff;border-top:16px solid transparent;border-bottom:22px solid transparent;transform:rotate(-8deg)}
+.who{font-family:'Nu';font-weight:900;font-size:30px;color:#2EC4B6;letter-spacing:1px;margin-bottom:4px}
+#b2{right:60px;top:1120px;width:640px;background:#fff5f5;border:5px solid #FF6B6B}
+#b2 .en{color:#9b2c2c;text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:#FF6B6B}
+#b3{right:60px;top:1360px;width:760px;background:#e8fbf8;border:5px solid #2EC4B6}
+.ic{position:absolute;left:-34px;top:-30px;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35);border:5px solid #fff}
+#b2 .ic{background:#FF6B6B}#b3 .ic{background:#2EC4B6}
+.tag{display:inline-block;font-family:'Nu';font-weight:900;font-size:28px;padding:4px 14px 2px;border-radius:10px;margin-left:10px;vertical-align:middle}
+</style></head><body>
+<div id="fon" class="abs"></div>
+<div id="g1" class="abs"></div>
+<div id="g2" class="abs"></div>
+
+<div class="abs badge">8-DARS · KAFE</div>
+<div class="abs hook">Kafeda <span class="w">«I want…»</span><br>demang!</div>
+
+<div id="b1" class="abs bub">
+  <div class="who">BARISTA</div>
+  <div class="en">Hi! What can I get you?</div>
+  <div class="uz">Salom! Sizga nima beray?</div>
+</div>
+
+<div id="b2" class="abs bub">
+  <div class="ic"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M7 7 L27 27 M27 7 L7 27" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
+  <div class="who" style="color:#FF6B6B">SIZ</div>
+  <div class="en">I want coffee.</div>
+  <div class="uz">juda keskin eshitiladi</div>
+</div>
+
+<div id="b3" class="abs bub">
+  <div class="ic"><svg width="38" height="34" viewBox="0 0 38 34"><path d="M5 18 L15 27 L33 7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="en">I’d like a coffee, please.</div>
+  <div class="uz">Bitta kofe olsam. <span class="tag" style="background:#2EC4B6;color:#0c1f1d">A1</span></div>
+</div>
+<script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

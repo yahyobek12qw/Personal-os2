@@ -1,0 +1,46 @@
+{
+ "sr": 24000,
+ "davomiylik": 14.39,
+ "satrlar": [
+  {
+   "i": 0,
+   "matn": "Sariq chiroq yondi…",
+   "hissiyot": "hayratda",
+   "gapiruvchi": "",
+   "bosh": 0.0,
+   "oxir": 2.04
+  },
+  {
+   "i": 1,
+   "matn": "Ko‘pchilik shu payt gazni bosadi.",
+   "hissiyot": "xotirjam",
+   "gapiruvchi": "",
+   "bosh": 2.59,
+   "oxir": 4.55
+  },
+  {
+   "i": 2,
+   "matn": "Lekin qoida boshqacha deydi.",
+   "hissiyot": "kinoyali",
+   "gapiruvchi": "",
+   "bosh": 4.85,
+   "oxir": 6.77
+  },
+  {
+   "i": 3,
+   "matn": "Sariq — to‘xtashga tayyorlan, degani.",
+   "hissiyot": "xotirjam",
+   "gapiruvchi": "",
+   "bosh": 7.22,
+   "oxir": 9.76
+  },
+  {
+   "i": 4,
+   "matn": "Chiziqdan o‘tib bo‘lgan bo‘lsangiz — xotirjam davom eting.",
+   "hissiyot": "mehribon",
+   "gapiruvchi": "",
+   "bosh": 10.11,
+   "oxir": 14.19
+  }
+ ]
+}

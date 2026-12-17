@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../shriftlar/../shriftlar/shrift.css"></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// USLUB: «Zarra-matn» — minglab nur zarralari so'z va belgilarga yig'iladi, keyingi sahnaga oqib o'tadi (data-art).
+const W = 1080, H = 1920, N = 6500;
+const c = document.getElementById('c'), x = c.getContext('2d');
+const o = document.createElement('canvas'); o.width = W; o.height = H; const ox = o.getContext('2d', { willReadFrequently: true });
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const AMB = [255, 184, 40], RED = [255, 72, 60], ICE = [150, 220, 255], WHT = [236, 240, 255], VIO = [170, 140, 255];
+const SUB = [[0.3, 2.46, 'Sariq chiroq yondi…'], [2.96, 5.4, 'Siz esa chorrahaga yetib qoldingiz.'], [5.65, 8.33, 'Xo‘sh — to‘xtaysizmi, o‘tib ketasizmi?']];
+const BOSH = [0, 2.75, 5.55, 8.4], OTISH = 0.75;
+const cl = (v) => Math.max(0, Math.min(1, v));
+const ease = (k) => { k = cl(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+// sahna nishonlari: chizilgan shakllardan nuqtalar (rang bilan)
+function nishon(chiz) {
+  const pts = [];
+  for (const [rang, f] of chiz) {
+    ox.clearRect(0, 0, W, H); ox.fillStyle = '#fff'; ox.strokeStyle = '#fff'; f(ox);
+    const d = ox.getImageData(0, 0, W, H).data;
+    for (let y = 0; y < H; y += 7) for (let xx = 0; xx < W; xx += 7) if (d[(y * W + xx) * 4 + 3] > 128) pts.push([xx + (rnd() - 0.5) * 4, y + (rnd() - 0.5) * 4, rang]);
+  }
+  for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pts[i], pts[j]] = [pts[j], pts[i]]; }
+  return pts;
+}
+const matn = (t, y, fs, mw = 960) => (g) => { g.textAlign = 'center'; g.textBaseline = 'middle'; let f = fs; g.font = `700 ${f}px Unb`; while (g.measureText(t).width > mw && f > 40) { f -= 6; g.font = `700 ${f}px Unb`; } g.fillText(t, W / 2, y); };
+const doira = (cx, cy, r, qalin) => (g) => { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); if (qalin) { g.lineWidth = qalin; g.stroke(); } else g.fill(); };
+let T = [];
+function tayyorla() {
+  T = [
+    nishon([[AMB, matn('SARIQ', 430, 230)], [AMB, matn('CHIROQ', 650, 200)], [[120, 110, 100], doira(540, 1000, 92, 10)], [AMB, doira(540, 1230, 100)], [[120, 110, 100], doira(540, 1460, 92, 10)]]),
+    nishon([[ICE, matn('CHORRAHA', 430, 200)], [WHT, (g) => { g.fillRect(500, 760, 80, 860); g.fillRect(150, 1150, 780, 80); }], [AMB, (g) => { g.fillRect(610, 1430, 70, 120); }]]),
+    nishon([[AMB, matn('TO‘XTASH?', 560, 190)], [WHT, matn('yoki', 860, 90)], [RED, matn('O‘TISH?', 1160, 210)]]),
+    nishon([[VIO, matn('JAVOB', 700, 250)], [AMB, matn('IZOHDA', 960, 210)], [WHT, (g) => { g.beginPath(); g.moveTo(540, 1340); g.lineTo(470, 1240); g.lineTo(610, 1240); g.closePath(); g.fill(); }]]),
+  ];
+}
+// boshlang'ich tarqoq holat
+const P = []; for (let i = 0; i < N; i++) P.push([rnd() * W, rnd() * H, rnd() * 6.28, 0.5 + rnd()]);
+const nuqta = (s, i) => { const l = T[s]; return l[i % l.length]; };
+function holat(t, i) {
+  // sahna va o'tish ulushi
+  let s = 0; for (let k = 0; k < 4; k++) if (t >= BOSH[k]) s = k;
+  const p = P[i];
+  if (s === 0 && t < 0.9) {
+    const k = ease(t / 0.9), [tx, ty, col] = nuqta(0, i);
+    const sx = p[0] + Math.sin(t * 2 + p[2]) * 30, sy = p[1] + Math.cos(t * 2 + p[2]) * 30;
+    return [sx + (tx - sx) * k, sy + (ty - sy) * k, col, 0.35 + 0.65 * k];
+  }
+  const dt = t - BOSH[s];
+  const [bx, by, bc] = nuqta(s, i);
+  if (s > 0 && dt < OTISH) {
+    const [ax, ay, ac] = nuqta(s - 1, i);
+    const k = ease(dt / OTISH), u = Math.sin(Math.PI * k);
+    const burch = p[2] + t * 1.3, rad = 160 * u * p[3];
+    const col = ac.map((v, j) => v + (bc[j] - v) * k);
+    return [ax + (bx - ax) * k + Math.cos(burch) * rad, ay + (by - ay) * k + Math.sin(burch * 1.3) * rad, col, 1];
+  }
+  // joyida nozik tebranish
+  const j = 2.2 * p[3];
+  return [bx + Math.sin(t * 3 + p[2]) * j, by + Math.cos(t * 2.6 + p[2] * 1.7) * j, bc, 1];
+}
+window.kadr = (t) => {
+  x.globalCompositeOperation = 'source-over';
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#070912'); g.addColorStop(1, '#0d0b1c');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'lighter';
+  let s = 0; for (let k = 0; k < 4; k++) if (t >= BOSH[k]) s = k;
+  const pulsAmb = s === 0 ? 0.75 + 0.25 * Math.sin(t * 9) : 1;
+  const on = Math.floor((t - 5.55) * 2.4) % 2 === 0;
+  for (let i = 0; i < N; i++) {
+    // iz (oldingi holat) — harakatda ko'rinadi
+    const [x1, y1, col, a] = holat(t, i);
+    const [x0, y0] = holat(Math.max(0, t - 0.035), i);
+    let kuch = a * (col === AMB && s === 0 ? pulsAmb : 1);
+    if (s === 2) { if (col === AMB) kuch *= on ? 1 : 0.35; if (col === RED) kuch *= on ? 0.35 : 1; }
+    const r = Math.round(col[0]), gg = Math.round(col[1]), b = Math.round(col[2]);
+    const dx = x1 - x0, dy = y1 - y0;
+    if (dx * dx + dy * dy > 9) { x.strokeStyle = `rgba(${r},${gg},${b},${0.22 * kuch})`; x.lineWidth = 2; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); }
+    x.fillStyle = `rgba(${r},${gg},${b},${0.85 * kuch})`;
+    x.fillRect(x1 - 1.9, y1 - 1.9, 3.8, 3.8);
+  }
+  // umumiy yorug'lik (bloom) — xira nusxa
+  x.globalCompositeOperation = 'source-over';
+  x.save(); x.globalAlpha = 0.5; x.filter = 'blur(14px)'; x.globalCompositeOperation = 'lighter'; x.drawImage(c, 0, 0); x.restore();
+  // subtitr
+  const sb = SUB.find(([a, b]) => t >= a - 0.05 && t <= b + 0.3);
+  if (sb) {
+    const k = cl((t - sb[0] + 0.05) / 0.25);
+    x.font = '500 50px SG'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.globalAlpha = k; x.fillStyle = 'rgba(236,240,255,.95)'; x.fillText(sb[2], W / 2, 1720, 980);
+    x.fillStyle = 'rgba(255,184,40,.9)'; x.fillRect(W / 2 - 40, 1770, 80, 4); x.globalAlpha = 1;
+  }
+};
+document.fonts.load('700 40px Unb').then(() => document.fonts.load('500 40px SG')).then(() => { tayyorla(); window.kadr(0); document.body.dataset.ok = 1; });
+</script></body></html>

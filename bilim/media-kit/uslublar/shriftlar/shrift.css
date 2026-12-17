@@ -1,0 +1,8 @@
+@font-face{font-family:'JBM';font-weight:700;src:url('../shriftlar/jetbrains-mono-latin-700-normal.woff2')}
+@font-face{font-family:'JBM';font-weight:800;src:url('../shriftlar/jetbrains-mono-latin-800-normal.woff2')}
+@font-face{font-family:'JBM';font-weight:400;src:url('../shriftlar/jetbrains-mono-latin-400-normal.woff2')}
+@font-face{font-family:'Unb';font-weight:900;src:url('../shriftlar/unbounded-latin-900-normal.woff2')}
+@font-face{font-family:'Unb';font-weight:700;src:url('../shriftlar/unbounded-latin-700-normal.woff2')}
+@font-face{font-family:'SG';font-weight:500;src:url('../shriftlar/space-grotesk-latin-500-normal.woff2')}
+@font-face{font-family:'SG';font-weight:700;src:url('../shriftlar/space-grotesk-latin-700-normal.woff2')}
+html,body{margin:0;background:#000}canvas{display:block}

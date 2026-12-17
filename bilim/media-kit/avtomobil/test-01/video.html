@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'BC';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:'BC';font-weight:800;src:url(file:///home/claude/video1/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2)}
+@font-face{font-family:'BC';font-weight:900;src:url(file:///home/claude/video1/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-900-normal.woff2)}
+@font-face{font-family:'BC';font-style:italic;font-weight:800;src:url(file:///home/claude/video1/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0b0d12;font-family:'BC',sans-serif;color:#fff}
+.abs{position:absolute}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#dunyo{transform-origin:0 0;will-change:transform}
+#dunyo img{display:block;width:1080px;height:1920px}
+#camQ img,#redQ img{display:block;width:100%;height:100%}
+#camQ{overflow:hidden}#camQ img{transform-origin:529px 1056px}
+.g1{background:linear-gradient(180deg,rgba(9,11,16,.82) 0,rgba(9,11,16,.62) 430px,rgba(9,11,16,.18) 760px,rgba(9,11,16,0) 900px)}
+.g2{background:linear-gradient(0deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 360px)}
+.nishon{left:72px;top:150px;background:#FFCC00;color:#111;font-weight:800;font-style:italic;font-size:40px;letter-spacing:2px;padding:6px 22px 4px;border-radius:10px;transform:skewX(-6deg)}
+.sar{left:68px;top:222px;width:944px;font-weight:900;font-size:168px;line-height:.9;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.45)}
+.y{color:#FFCC00}.r{color:#ff4d4a}.gr{color:#3ee07a}
+.svet{left:72px;top:600px;display:flex;align-items:center;gap:18px;background:rgba(10,12,18,.72);border:2px solid rgba(255,255,255,.18);font-weight:800;font-size:46px;letter-spacing:1.5px;padding:10px 28px 8px 18px;border-radius:999px}
+.lamp{width:40px;height:40px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 18px 6px rgba(255,43,43,.85),inset 0 -6px 10px rgba(120,0,0,.6)}
+#vaqt{left:880px;top:572px;width:132px;height:132px}
+#vaqt b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:76px;padding-top:4px}
+#bar{left:68px;top:150px}
+#barTag{display:inline-block;background:#FFCC00;color:#111;font-weight:800;font-style:italic;font-size:40px;letter-spacing:2px;padding:6px 22px 4px;border-radius:10px;transform:skewX(-6deg)}
+#barT{margin-top:14px;font-weight:900;font-size:132px;line-height:.92;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.5);white-space:nowrap}
+.bdg{width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#FFCC00;border:5px solid #111;color:#111;font-weight:900;font-size:64px;display:flex;align-items:center;justify-content:center;padding-top:4px;box-shadow:0 5px 12px rgba(0,0,0,.5)}
+.mark{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:5px solid #fff;box-shadow:0 5px 14px rgba(0,0,0,.55)}
+.lbl{transform-origin:0 50%;white-space:nowrap;font-weight:800;font-size:44px;letter-spacing:1.5px;padding:8px 20px 6px;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.5)}
+#sub{left:540px;transform:translate(-50%,-50%);max-width:960px;text-align:center;background:rgba(10,12,18,.74);border-radius:18px;padding:12px 30px 8px;font-weight:800;font-size:66px;line-height:1.05;letter-spacing:.5px;white-space:nowrap}
+#karta{left:110px;top:1240px;width:860px;background:#fff;color:#111;border-radius:28px;padding:26px 40px 30px;box-shadow:0 18px 40px rgba(0,0,0,.55);text-align:center}
+#karta .t{display:inline-block;background:#E53935;color:#fff;font-weight:800;font-size:40px;letter-spacing:3px;padding:6px 20px 4px;border-radius:10px}
+#karta .s{font-weight:900;font-size:150px;line-height:1;color:#E53935;margin-top:12px;letter-spacing:-1px}
+#karta .i{font-weight:700;font-size:42px;color:#333;margin-top:8px}
+#qora{background:#05070b}
+#end{left:0;top:0;width:1080px;height:1920px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-bottom:180px}
+#end .e1{background:#FFCC00;color:#111;font-weight:800;font-style:italic;font-size:48px;letter-spacing:3px;padding:8px 26px 6px;border-radius:12px;transform:skewX(-6deg)}
+#end .e2{font-weight:900;font-size:330px;line-height:.9;letter-spacing:-4px;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+#end .e3{font-weight:900;font-size:120px;line-height:1;color:#FFCC00;letter-spacing:2px}
+#end .e4{margin-top:60px;display:flex;align-items:center;gap:22px;font-weight:800;font-size:64px;letter-spacing:2px;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.5);padding:16px 40px 12px;border-radius:999px}
+#flash{background:#fff}
+</style></head><body>
+
+<!-- 1. dunyo (tepadan surat + chizmalar) -->
+<div id="dunyo" class="full">
+  <img id="fon" src="fon_hi.jpg">
+  <svg class="full" viewBox="0 0 1080 1920" style="overflow:visible">
+    <defs><filter id="soya" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity=".55"/></filter></defs>
+    <pattern id="zebra" width="46" height="96" patternUnits="userSpaceOnUse"><rect width="24" height="96" fill="rgba(255,255,255,.62)"/></pattern><rect id="piyoda" x="105" y="1134" width="890" height="96" rx="6" fill="url(#zebra)" stroke="#fff" stroke-width="5" stroke-dasharray="18 10" opacity="0"/>
+    <line id="chiziqS" x1="392" y1="1323" x2="1048" y2="1323" stroke="rgba(0,0,0,.45)" stroke-width="26" stroke-linecap="round" stroke-dasharray="656" stroke-dashoffset="656" opacity="0"/><line id="chiziq" x1="392" y1="1320" x2="1048" y2="1320" stroke="#FFCC00" stroke-width="16" stroke-linecap="round" stroke-dasharray="656" stroke-dashoffset="656" opacity="0"/>
+    <g id="oshish" opacity="0" filter="url(#soya)">
+      <line x1="566" y1="1312" x2="566" y2="1166" stroke="#ff3b38" stroke-width="10"/>
+      <path d="M548 1190 L566 1158 L584 1190 Z" fill="#ff3b38"/>
+      <line x1="540" y1="1156" x2="592" y2="1156" stroke="#ff3b38" stroke-width="8"/>
+    </g>
+    <g fill="none" stroke-width="6" filter="url(#soya)">
+      <ellipse id="h1" cx="486" cy="1250" rx="76" ry="138" stroke="#fff" stroke-dasharray="20 12"/>
+      <ellipse id="h2" cx="676" cy="1468" rx="72" ry="130" stroke="#fff" stroke-dasharray="20 12"/>
+      <ellipse id="h3" cx="836" cy="1470" rx="72" ry="130" stroke="#fff" stroke-dasharray="20 12"/>
+    </g>
+  </svg>
+</div>
+
+<!-- 2. svetofor videosi va kamera surati -->
+<div id="redQ" class="full" style="opacity:0"><img id="redimg" src="red/0001.jpg"></div>
+<div id="camQ" class="full" style="opacity:0"><img id="camimg" src="cam.jpg"></div>
+
+<!-- 3. ekran qatlamlari -->
+<div id="qora" class="full" style="opacity:0"></div>
+<div id="g1" class="full g1"></div>
+<div class="full g2"></div>
+
+<div id="b1" class="abs bdg">1</div><div id="b2" class="abs bdg">2</div><div id="b3" class="abs bdg">3</div>
+<div id="m1" class="abs mark" style="background:#E53935;opacity:0"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M8 8 L36 36 M36 8 L8 36" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></div>
+<div id="m2" class="abs mark" style="background:#22C55E;opacity:0"><svg width="48" height="44" viewBox="0 0 48 44"><path d="M6 23 L19 35 L42 9" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="m3" class="abs mark" style="background:#22C55E;opacity:0"><svg width="48" height="44" viewBox="0 0 48 44"><path d="M6 23 L19 35 L42 9" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="L1" class="abs lbl" style="background:#FFCC00;color:#111;opacity:0">TO‘XTASH CHIZIG‘I</div>
+<div id="L2" class="abs lbl" style="background:#E53935;color:#fff;opacity:0">CHIZIQDAN O‘TGAN</div>
+<div id="L3" class="abs lbl" style="background:#fff;color:#111;opacity:0">PIYODALAR O‘TISH JOYI</div>
+<div id="L4" class="abs lbl" style="background:#22C55E;color:#fff;opacity:0">CHIZIQ OLDIDA</div>
+
+<div id="hook">
+  <div class="abs nishon">YHQ TEST · №1</div>
+  <div class="abs sar">Qaysi mashina<br><span class="y">jarima</span> oladi?</div>
+  <div class="abs svet"><span class="lamp"></span>SVETOFOR — QIZIL</div>
+  <div id="vaqt" class="abs">
+    <svg width="132" height="132" viewBox="0 0 132 132">
+      <circle cx="66" cy="66" r="58" fill="rgba(10,12,18,.72)" stroke="rgba(255,255,255,.25)" stroke-width="8"/>
+      <circle id="yoy" cx="66" cy="66" r="58" fill="none" stroke="#FFCC00" stroke-width="8" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="0" transform="rotate(-90 66 66)"/>
+    </svg>
+    <b id="son">5</b>
+  </div>
+</div>
+
+<div id="bar" class="abs" style="opacity:0"><div id="barTag">JAVOB</div><div id="barT"></div></div>
+
+<div id="karta" class="abs" style="opacity:0">
+  <div class="t">JARIMA</div>
+  <div class="s">220 000 so‘m</div>
+  <div class="i">0,5 BHM · MJtK 128-4 (1) · kamera qayd etadi</div>
+</div>
+
+<div id="endQ" class="full" style="opacity:0">
+  <div id="end">
+    <div class="e1" id="e1">KEYINGI SAVOL</div>
+    <div class="e2" id="e2">№2</div>
+    <div class="e3" id="e3">DUSHANBA</div>
+    <div class="e4" id="e4"><svg width="46" height="60" viewBox="0 0 46 60"><path d="M4 4 H42 V56 L23 42 L4 56 Z" fill="#FFCC00" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>SAQLAB QO‘YING</div>
+  </div>
+</div>
+
+<div id="sub" class="abs" style="opacity:0"></div>
+<div id="flash" class="full" style="opacity:0"></div>
+
+<script>
+const $ = (i) => document.getElementById(i);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const eIO = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eBack = (x) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .28) => (t < t0 ? 0 : eBack(p(t, t0, t0 + d)));
+
+// kamera: [vaqt, cx, cy, zoom]
+const KAM = [[0, 540, 960, 1], [2.95, 540, 985, 1.035], [7.15, 585, 1120, 1.12], [7.55, 560, 1185, 1.46], [9.3, 560, 1195, 1.5],
+  [10.45, 600, 1238, 1.5], [14.0, 600, 1250, 1.6], [14.45, 560, 1205, 1.62], [16.4, 560, 1212, 1.64],
+  [21.05, 760, 1395, 1.48], [24.55, 760, 1410, 1.55], [25.45, 540, 960, 1.0], [28.7, 540, 960, 1.03]];
+function kam(t) {
+  for (let i = 0; i < KAM.length - 1; i++) { const a = KAM[i], b = KAM[i + 1];
+    if (t <= b[0]) { const k = eIO(p(t, a[0], b[0])); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k]; } }
+  const z = KAM[KAM.length - 1]; return [z[1], z[2], z[3]];
+}
+function kamC(t) { const [x, y, z] = kam(t); return [cl(x, 540 / z, 1080 - 540 / z), cl(y, 960 / z, 1920 - 960 / z), z]; }
+// sahnalar
+const CUTS = { red0: 9.25, red1: 10.45, cam0: 16.35, cam1: 21.05 };
+const WH = .16; // whip yarim davomiyligi
+function whip(t, T) { const d = (t - T) / WH; if (d <= -1 || d >= 1) return null; return d; }
+
+// subtitrlar: [boshlanish, matn, y]
+const S = [];
+const add = (l0, arr, y) => arr.forEach(([r, m]) => S.push([l0 + r, m, y]));
+add(2.95, [[0, 'Javobni izohga'], [0.6, 'yozing.']], 800);
+add(7.45, [[0, 'To‘g‘ri javob —'], [0.72, '<span class="y">birinchi</span> mashina.']], 560);
+add(9.35, [[0, '<span class="r">Qizil</span> chiroqda'], [0.95, 'mashinaning old qismi'], [2.45, '<span class="y">to‘xtash chizig‘idan</span>'], [3.6, 'o‘tmasligi kerak.']], 540);
+add(14.1, [[0, 'Bu mashina esa'], [0.75, '<span class="y">piyodalar yo‘lida</span>'], [1.65, 'turibdi.']], 540);
+add(16.5, [[0, 'Kamera buni o‘zi'], [0.85, 'qayd etadi:'], [1.74, '<span class="y">220 000 so‘m</span>'], [3.35, 'jarima.']], 640);
+add(21.25, [[0, 'Ikkinchi va uchinchi'], [1.1, 'mashina <span class="gr">to‘g‘ri</span>:'], [2.05, 'chiziq oldida to‘xtagan.']], 470);
+const SUB_END = { 2.95: 4.85, 7.45: 9.2, 9.35: 14.0, 14.1: 16.3, 16.5: 21.0, 21.25: 24.5 };
+const LINE_ENDS = [[2.95, 4.85], [7.45, 9.2], [9.35, 14.0], [14.1, 16.3], [16.5, 21.0], [21.25, 24.5]];
+
+// yuqori sarlavha holatlari
+const BAR = [[7.15, 'JAVOB', '1-<span class="r">mashina</span>'], [9.25, 'YHQ · 41-BAND', '<span class="r">Qizil</span> chiroq'],
+  [10.45, 'YHQ · 41-BAND', 'To‘xtash <span class="y">chizig‘i</span>'], [14.0, 'YHQ · 41-BAND', 'Piyodalar <span class="y">yo‘li</span>'],
+  [16.35, 'MJtK · 128-4 (1)', '<span class="r">Jarima</span>'], [21.05, 'TO‘G‘RI', '2 va 3-<span class="gr">mashina</span>'], [24.55, null, null]];
+
+const MASH = { 1: [486, 1060], 2: [676, 1290], 3: [836, 1292] };
+const MARK = { 1: [560, 1060], 2: [750, 1290], 3: [910, 1292] };
+let redN = 0, subKey = '', barKey = '';
+
+window.kadr = async function (t) {
+  const [cx, cy, z] = kamC(t);
+  const ekr = (wx, wy) => [540 + (wx - cx) * z, 960 + (wy - cy) * z];
+  const d = $('dunyo');
+  let dx = 0, blur = 0, aerOp = 1;
+  // sahna ko'rinishi va whip
+  const inRed = t >= CUTS.red0 && t < CUTS.red1, inCam = t >= CUTS.cam0 && t < CUTS.cam1;
+  aerOp = inRed || inCam ? 0 : 1;
+  let redX = 0, redB = 0, camX = 0, camB = 0;
+  for (const [T, from, to] of [[CUTS.red0, 'a', 'r'], [CUTS.red1, 'r', 'a'], [CUTS.cam0, 'a', 'c'], [CUTS.cam1, 'c', 'a']]) {
+    const w = whip(t, T); if (w === null) continue;
+    const u = eIO((w + 1) / 2), b = 38 * Math.sin(Math.PI * (w + 1) / 2);
+    for (const [who, off] of [[from, -1080 * u], [to, 1080 * (1 - u)]]) {
+      if (who === 'a') { dx = off; blur = b; aerOp = 1; }
+      if (who === 'r') { redX = off; redB = b; }
+      if (who === 'c') { camX = off; camB = b; } }
+  }
+  d.style.transform = `translate(${540 - cx * z + dx}px,${960 - cy * z}px) scale(${z})`;
+  d.style.filter = blur ? `blur(${blur}px)` : 'none'; d.style.opacity = aerOp;
+  // svetofor videosi
+  const rq = $('redQ'); const redVis = (t >= CUTS.red0 - WH && t < CUTS.red1 + WH) && !(t < CUTS.red0 && aerOp) && !(t >= CUTS.red1 && aerOp);
+  rq.style.opacity = (t >= CUTS.red0 - WH && t < CUTS.red1 + WH) ? 1 : 0;
+  rq.style.transform = `translateX(${redX}px) scale(${1.04 + .05 * p(t, 9.25, 10.45)})`; rq.style.filter = redB ? `blur(${redB}px)` : 'none';
+  if (rq.style.opacity === '1') { const n = Math.round(cl(Math.floor((t - 9.09) * 30) + 1, 1, 42)); if (n !== redN) { redN = n; const im = $('redimg'); im.src = 'red/' + String(n).padStart(4, '0') + '.jpg'; await im.decode(); } }
+  // kamera surati
+  const cq = $('camQ');
+  cq.style.opacity = (t >= CUTS.cam0 - WH && t < CUTS.cam1 + WH) ? 1 : 0;
+  cq.style.transform = `translateX(${camX}px)`; cq.style.filter = camB ? `blur(${camB}px)` : 'none';
+  $('camimg').style.transform = `scale(${1 + .1 * eIO(p(t, 16.2, 21.1))})`;
+  const showA = aerOp > 0;
+
+  // halqalar
+  const h = [null, $('h1'), $('h2'), $('h3')];
+  const dash = -(t * 40) % 32;
+  for (let i = 1; i <= 3; i++) { h[i].setAttribute('stroke-dashoffset', dash); h[i].setAttribute('stroke', '#fff'); h[i].setAttribute('stroke-dasharray', '20 12'); h[i].setAttribute('stroke-width', 6); h[i].style.opacity = 1; h[i].style.transformBox = 'fill-box'; h[i].style.transformOrigin = 'center'; h[i].style.transform = ''; }
+  if (t >= 2.95 && t < 7.15) { const k = Math.floor((t - 2.95) / .84); const j = (k % 3) + 1; const ph = ((t - 2.95) % .84) / .84; h[j].setAttribute('stroke', '#FFCC00'); h[j].setAttribute('stroke-width', 8); h[j].style.transform = `scale(${1 + .08 * Math.sin(Math.PI * cl(ph * 1.6))})`; }
+  if (t >= 7.15) { h[1].setAttribute('stroke', '#ff3b38'); h[1].setAttribute('stroke-dasharray', 'none'); h[1].setAttribute('stroke-width', 8);
+    if (t < 21.2) for (const i of [2, 3]) { h[i].style.opacity = .55; } }
+  if (t >= 21.2) for (const i of [2, 3]) { h[i].setAttribute('stroke', '#22C55E'); h[i].setAttribute('stroke-dasharray', 'none'); h[i].setAttribute('stroke-width', 8); h[i].style.opacity = 1; h[i].style.transform = `scale(${1 + .1 * (1 - p(t, 21.2, 21.6))})`; }
+  if (t >= 14.0 && t < 16.4) { h[1].style.transform = `scale(${1 + .05 * Math.sin((t - 14) * 7)})`; }
+
+  // to'xtash chizig'i, oshish, piyoda o'tish joyi
+  const ch = $('chiziq');
+  if (t >= 11.55 && t < 16.4) { ch.style.opacity = 1; ch.setAttribute('stroke', '#FFCC00'); ch.setAttribute('stroke-dashoffset', 656 * (1 - eOut(p(t, 11.55, 12.1)))); }
+  else if (t >= 21.35) { ch.style.opacity = 1; ch.setAttribute('stroke', '#22C55E'); ch.setAttribute('stroke-dashoffset', 656 * (1 - eOut(p(t, 21.35, 21.9)))); }
+  else ch.style.opacity = 0;
+  const chS = $('chiziqS'); chS.style.opacity = ch.style.opacity; chS.setAttribute('stroke-dashoffset', ch.getAttribute('stroke-dashoffset'));
+  const os = $('oshish'); os.style.opacity = t >= 12.55 && t < 14.05 ? eOut(p(t, 12.55, 12.8)) : 0;
+  const pz = $('piyoda'); pz.style.opacity = t >= 14.05 && t < 16.4 ? eOut(p(t, 14.05, 14.4)) : 0;
+  pz.setAttribute('stroke-dashoffset', -(t * 30) % 28);
+
+  // raqam nishonlari va belgilar (ekran koordinatasida, o'lchami doimiy)
+  for (let i = 1; i <= 3; i++) {
+    const [sx, sy] = ekr(...MASH[i]); const b = $('b' + i);
+    b.style.left = (sx + dx) + 'px'; b.style.top = sy + 'px'; b.style.opacity = showA ? (i > 1 && t >= 11.3 && t < 16.4 ? 1 - p(t, 11.3, 11.55) : 1) : 0; b.style.filter = blur ? `blur(${blur}px)` : 'none';
+    b.style.background = '#FFCC00'; b.style.color = '#111'; b.style.transform = '';
+    if (t >= 2.95 && t < 7.15) { const k = Math.floor((t - 2.95) / .84); if ((k % 3) + 1 === i) { const ph = ((t - 2.95) % .84) / .84; b.style.transform = `scale(${1 + .18 * Math.sin(Math.PI * cl(ph * 1.6))})`; } }
+    if (i === 1 && t >= 7.15) { b.style.background = '#E53935'; b.style.color = '#fff'; }
+    if (i > 1 && t >= 21.2) { b.style.background = '#22C55E'; b.style.color = '#fff'; }
+    const m = $('m' + i); const [mx, my] = ekr(...MARK[i]); m.style.left = (mx + dx) + 'px'; m.style.top = my + 'px';
+    const t0 = i === 1 ? 7.2 : 21.3 + (i - 2) * .12; const on = t >= t0 && showA && !(i > 1 && t >= 24.6);
+    m.style.opacity = on && !(i === 1 && t >= 24.6) ? 1 : 0; m.style.transform = `scale(${pop(t, t0, .3)})`; m.style.filter = blur ? `blur(${blur}px)` : 'none';
+  }
+  if (t >= 24.55) for (let i = 1; i <= 3; i++) { const o = 1 - p(t, 24.55, 24.9); $('b' + i).style.opacity = o; $('m' + i).style.opacity = Math.min(+$('m' + i).style.opacity, o); }
+  // yorliqlar
+  const lbl = (id, wx, wy, t0, t1) => { const e = $(id); const [sx, sy] = ekr(wx, wy); e.style.left = (sx + dx) + 'px'; e.style.top = sy + 'px';
+    const on = t >= t0 && t < t1 && showA; e.style.opacity = on ? 1 : 0; e.style.transform = `translateY(-50%) scale(${on ? pop(t, t0, .3) : 0})`; e.style.filter = blur ? `blur(${blur}px)` : 'none'; };
+  lbl('L1', 640, 1290, 11.9, 14.0);
+  lbl('L2', 598, 1236, 12.6, 14.0);
+  lbl('L3', 590, 1182, 14.3, 16.4);
+  $('L4').style.opacity = 0;
+
+  // xuk (savol) qatlami
+  const hk = $('hook'); hk.style.opacity = t < 7.15 ? 1 : 0;
+  if (t < 7.15) { const c = t < 2.95 ? 0 : Math.min(4, Math.floor((t - 2.95) / .84)); const son = 5 - c; const sEl = $('son'); sEl.textContent = son;
+    const ph = t < 2.95 ? 1 : ((t - 2.95) % .84) / .84; sEl.style.transform = `scale(${t < 2.95 ? 1 : 1 + .35 * (1 - eOut(cl(ph * 3)))})`;
+    $('yoy').setAttribute('stroke-dashoffset', 364.4 * p(t, 2.95, 7.15)); }
+  // yuqori sarlavha
+  let cur = null; for (const b of BAR) if (t >= b[0]) cur = b;
+  const bar = $('bar');
+  if (cur && cur[1]) { const key = cur[0]; if (key !== barKey) { barKey = key; $('barTag').textContent = cur[1]; $('barT').innerHTML = cur[2]; }
+    const k = eOut(p(t, cur[0], cur[0] + .22)); bar.style.opacity = k; bar.style.transform = `translateX(${(1 - k) * -40}px)`; }
+  else bar.style.opacity = 0;
+  $('g1').style.opacity = t < 24.6 ? 1 : 1 - p(t, 24.6, 25.0);
+  // jarima kartasi
+  const ka = $('karta'); if (t >= 18.2 && t < 21.0) { const k = pop(t, 18.2, .34); ka.style.opacity = cl(k * 2) * (1 - p(t, 20.82, 20.98)); ka.style.transform = `translateY(${(1 - k) * 160}px) scale(${.9 + .1 * k})`; } else ka.style.opacity = 0;
+  // yakun
+  const q = $('qora'); q.style.opacity = t >= 24.75 ? .62 * eOut(p(t, 24.75, 25.3)) : 0;
+  const en = $('endQ'); en.style.opacity = t >= 24.9 ? 1 : 0;
+  [['e1', 24.95], ['e2', 25.1], ['e3', 25.55], ['e4', 26.55]].forEach(([id, t0]) => { const e = $(id); const k = pop(t, t0, .32); e.style.opacity = cl(k * 3); e.style.transform = `${id === 'e1' ? 'skewX(-6deg) ' : ''}scale(${.6 + .4 * k})`; });
+  // subtitr
+  let s = null; for (const x of S) if (t >= x[0]) s = x;
+  let sOn = false; if (s) { const le = LINE_ENDS.find(([a, b]) => s[0] >= a - .01 && s[0] <= b); sOn = le && t < le[1]; }
+  const su = $('sub');
+  if (sOn) { const key = s[0] + s[1]; if (key !== subKey) { subKey = key; su.innerHTML = s[1]; } su.style.top = (t >= CUTS.red0 && t < CUTS.red1 ? 1420 : s[2]) + 'px'; const k = pop(t, s[0], .18); su.style.opacity = 1; su.style.transform = `translate(-50%,-50%) scale(${.85 + .15 * k})`; }
+  else su.style.opacity = 0;
+  // chaqnash
+  let fl = 0; fl = Math.max(fl, t >= 7.15 ? .85 * (1 - eOut(p(t, 7.15, 7.42))) : 0); fl = Math.max(fl, t >= 17.42 ? .95 * (1 - eOut(p(t, 17.42, 17.75))) : 0);
+  $('flash').style.opacity = fl;
+  return true;
+};
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => 0))]).then(() => { document.body.dataset.ok = 1; });
+</script>
+</body></html>

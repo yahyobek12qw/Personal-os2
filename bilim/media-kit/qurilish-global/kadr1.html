@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Os';font-weight:500;src:url(file:///home/claude/video1/node_modules/@fontsource/oswald/files/oswald-latin-500-normal.woff2)}
+@font-face{font-family:'Os';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2)}
+@font-face{font-family:'Cp';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0F2F4F;position:relative;font-family:'Os',sans-serif}
+.abs{position:absolute}
+#fon{left:0;top:0;width:1080px;height:1920px;background:url(fon.jpg) /* Pexels 5940870, Eva Bronzini, 344px chapdan kesilgan 9:16 */ center/cover}
+#g1{left:0;top:0;width:1080px;height:760px;background:linear-gradient(180deg,rgba(8,22,38,.88) 0,rgba(8,22,38,.62) 360px,rgba(8,22,38,0) 640px)}
+#g2{left:0;top:1150px;width:1080px;height:770px;background:linear-gradient(0deg,rgba(8,22,38,.75) 0,rgba(8,22,38,.3) 420px,rgba(8,22,38,0) 770px)}
+.tag{left:64px;top:150px;background:#FF7A1A;color:#0F2F4F;font-weight:700;font-size:40px;letter-spacing:3px;padding:4px 20px 2px;border-radius:6px}
+.sar{left:60px;top:214px;width:960px;font-weight:700;font-size:128px;line-height:1.0;color:#fff;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 6px 22px rgba(0,0,0,.5)}
+.sar .o{color:#FF7A1A}
+/* chizma inset */
+#bp{left:60px;top:1150px;width:470px;height:430px;background-color:#0F2F4F;background-image:linear-gradient(rgba(127,211,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(127,211,255,.13) 1px,transparent 1px);background-size:26px 26px;border:3px solid #7FD3FF;border-radius:10px;box-shadow:0 20px 44px rgba(0,0,0,.5);transform:rotate(-1.5deg)}
+.lab{font-family:'Cp';font-weight:700;color:#7FD3FF;letter-spacing:1px}
+</style></head><body>
+<div id="fon" class="abs"></div>
+<div id="g1" class="abs"></div>
+<div id="g2" class="abs"></div>
+
+<div class="abs tag">HOME CHECK · 01</div>
+<div class="abs sar">Where does<br><span class="o">this water go?</span></div>
+
+<!-- surat ustidagi belgilar -->
+<svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity=".55"/></filter></defs>
+  <g filter="url(#s)">
+    <circle cx="540" cy="696" r="92" fill="none" stroke="#FF7A1A" stroke-width="9"/>
+    <path d="M630 660 L760 600" stroke="#FF7A1A" stroke-width="6" fill="none"/>
+  </g>
+  <g filter="url(#s)">
+    <rect x="760" y="560" width="270" height="84" rx="8" fill="#0F2F4F" stroke="#7FD3FF" stroke-width="3"/>
+    <text x="895" y="596" text-anchor="middle" font-family="Cp" font-weight="700" font-size="30" fill="#7FD3FF">DISCHARGE:</text>
+    <text x="895" y="630" text-anchor="middle" font-family="Cp" font-weight="700" font-size="30" fill="#fff">0 ft FROM WALL</text>
+  </g>
+  <!-- toshib chiqish -->
+  <g filter="url(#s)" stroke="#7FD3FF" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="16 12">
+    <path d="M300 1110 C250 1130 230 1180 236 1250"/>
+    <path d="M780 1110 C830 1130 850 1180 846 1250"/>
+  </g>
+  <g fill="#7FD3FF" filter="url(#s)"><path d="M222 1250 L250 1250 L236 1278 Z"/><path d="M832 1250 L860 1250 L846 1278 Z"/></g>
+  <g filter="url(#s)"><rect x="700" y="1290" width="320" height="56" rx="8" fill="#0F2F4F" stroke="#7FD3FF" stroke-width="3"/>
+  <text x="860" y="1328" text-anchor="middle" font-family="Cp" font-weight="700" font-size="30" fill="#fff">OVERFLOW → ?</text></g>
+</svg>
+
+<!-- kesim chizmasi -->
+<div id="bp" class="abs">
+  <svg width="470" height="430" viewBox="0 0 470 430">
+    <text x="20" y="40" font-family="Cp" font-weight="700" font-size="26" fill="#7FD3FF" letter-spacing="2">SECTION A–A</text>
+    <!-- devor va poydevor -->
+    <rect x="70" y="70" width="56" height="230" fill="none" stroke="#fff" stroke-width="3"/>
+    <rect x="50" y="300" width="96" height="40" fill="none" stroke="#fff" stroke-width="3"/>
+    <text x="48" y="362" font-family="Cp" font-weight="700" font-size="20" fill="#cfe9ff">FOOTING</text>
+    <!-- yer -->
+    <path d="M126 196 L450 206" stroke="#7FD3FF" stroke-width="3"/>
+    <path d="M126 196 L450 206 L450 410 L20 410 L20 196" fill="rgba(127,211,255,.07)" stroke="none"/>
+    <text x="300" y="192" font-family="Cp" font-weight="700" font-size="20" fill="#cfe9ff">GRADE</text>
+    <!-- truba -->
+    <path d="M160 70 L160 150" stroke="#fff" stroke-width="10"/>
+    <!-- suv -->
+    <g stroke="#FF7A1A" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M160 160 L160 196"/><path d="M150 212 C140 240 132 270 132 300"/><path d="M175 214 C170 250 160 290 150 320"/>
+    </g>
+    <path d="M124 300 L136 290 L140 306 Z" fill="#FF7A1A"/>
+    <text x="196" y="268" font-family="Cp" font-weight="700" font-size="22" fill="#FF7A1A">WATER → WALL</text>
+    <text x="20" y="400" font-family="Cp" font-weight="700" font-size="17" fill="#9fc9e6">CODES VARY · CHECK LOCAL CODE</text>
+  </svg>
+</div>
+<script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

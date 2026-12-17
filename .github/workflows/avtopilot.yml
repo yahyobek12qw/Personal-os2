@@ -1,0 +1,16 @@
+# Personal 02 — Avtopilot tick
+# GitHub Repository Secrets/Variables ichida APP_URL ni kiriting (masalan: https://personal-02.vercel.app)
+name: Personal 02 Avtopilot
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Tick
+        env:
+          APP_URL: ${{ vars.APP_URL || 'https://personal-02.vercel.app' }}
+        run: curl -sS -m 110 "${APP_URL}/api/menejer?avtopilot=1" || true

@@ -1,0 +1,274 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="overlay.css"><!-- kit papkasiga ko`chirib ishlat: overlay.*, node_modules -->
+<script src="words.js"></script><script src="story.js"></script><script src="overlay.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="stage"><div id="ov"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080, H = 1920;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+const eo = (x) => { x = cl(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+const eio = (x) => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const ramp = (t, a, b) => sm((t - a) / (b - a));
+let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+document.getElementById('stage').prepend(renderer.domElement);
+renderer.domElement.style.position = 'absolute';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0a1322');
+scene.fog = new THREE.Fog('#0a1322', 9, 22);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.32;
+const cam = new THREE.PerspectiveCamera(36, W / H, 0.03, 80);
+
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+
+// ---------- tungi osmon: yulduzlar, oy, bulutlar ----------
+const skyTex = canvasTex(1024, 1024, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#060c1c'); gr.addColorStop(0.45, '#13254a'); gr.addColorStop(0.62, '#2b4677'); gr.addColorStop(1, '#1a2c50');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 420; i++) { const y = rnd() * h * 0.55; g.fillStyle = `rgba(255,255,255,${0.15 + rnd() * 0.6 * (1 - y / (h * .55))})`; const s = rnd() < .08 ? 2.2 : 1.1; g.fillRect(rnd() * w, y, s, s); }
+  const mx = w * 0.7, my = h * 0.2; const mg = g.createRadialGradient(mx, my, 0, mx, my, 220); mg.addColorStop(0, 'rgba(220,235,255,.55)'); mg.addColorStop(1, 'rgba(160,190,255,0)'); g.fillStyle = mg; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#eef4ff'; g.beginPath(); g.arc(mx, my, 34, 0, 7); g.fill();
+  g.fillStyle = 'rgba(180,195,220,.35)'; g.beginPath(); g.arc(mx - 9, my - 6, 7, 0, 7); g.arc(mx + 10, my + 9, 5, 0, 7); g.fill();
+  for (let i = 0; i < 260; i++) {
+    const y = h * (0.6 + rnd() * 0.42), x = rnd() * w, r = 30 + rnd() * 90;
+    const cg = g.createRadialGradient(x, y, 0, x, y, r); const lit = 0.25 + 0.5 * (1 - (y - h * .6) / (h * .4));
+    cg.addColorStop(0, `rgba(${170 + lit * 60 | 0},${190 + lit * 50 | 0},${225 + lit * 25 | 0},${0.16 + rnd() * 0.18})`); cg.addColorStop(1, 'rgba(120,150,200,0)');
+    g.fillStyle = cg; g.beginPath(); g.ellipse(x, y, r * 1.8, r * 0.7, 0, 0, 7); g.fill();
+  }
+});
+skyTex.wrapS = THREE.RepeatWrapping; skyTex.repeat.set(3, 1);
+const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 64, 32), new THREE.MeshBasicMaterial({ map: skyTex, fog: false, side: THREE.BackSide })); scene.add(sky);
+for (let i = 0; i < 8; i++) { const c = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.3), new THREE.MeshBasicMaterial({ map: null, transparent: true, depthWrite: false, fog: false, opacity: 0.9 })); c.userData.side = true; c.rotation.y = Math.PI / 2; c.position.set(-7.5 - (i % 2) * 0.6, -1.4 - Math.floor(i / 4) * 1.1, -6 + (i % 4) * 3.2); scene.add(c); window.__sideClouds = (window.__sideClouds || []).concat([c]); }
+// oy va bulutlar (oyna ortida aniq ko'rinadi)
+const moonTex = canvasTex(256, 256, (g, w, h) => { const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(235,242,255,.9)'); gr.addColorStop(0.2, 'rgba(200,220,255,.45)'); gr.addColorStop(1, 'rgba(140,170,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#f4f7ff'; g.beginPath(); g.arc(128, 128, 22, 0, 7); g.fill(); g.fillStyle = 'rgba(170,185,210,.45)'; g.beginPath(); g.arc(120, 122, 5, 0, 7); g.arc(135, 136, 4, 0, 7); g.fill(); });
+const moonM = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshBasicMaterial({ map: moonTex, transparent: true, depthWrite: false, fog: false })); moonM.position.set(0.55, 0.9, -5.6); scene.add(moonM);
+const cloudTex = canvasTex(512, 256, (g, w, h) => { for (let i = 0; i < 70; i++) { const x = 40 + rnd() * (w - 80), y = h * 0.45 + rnd() * h * 0.35, r = 20 + rnd() * 46; const cg = g.createRadialGradient(x, y - r * .3, 0, x, y, r); cg.addColorStop(0, 'rgba(215,228,250,.55)'); cg.addColorStop(0.6, 'rgba(120,150,200,.28)'); cg.addColorStop(1, 'rgba(60,90,140,0)'); g.fillStyle = cg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } });
+for (let i = 0; i < 12; i++) { const c = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1), new THREE.MeshBasicMaterial({ map: cloudTex, transparent: true, depthWrite: false, fog: false, opacity: 0.95 })); c.position.set(-6 + (i % 6) * 2.4 + rnd() * 0.6, -1.2 - Math.floor(i / 6) * 1.1 - rnd() * 0.4, -5.2 - rnd() * 0.8); c.rotation.z = (rnd() - .5) * 0.1; scene.add(c); }
+(window.__sideClouds || []).forEach((c) => { c.material.map = cloudTex; c.material.needsUpdate = true; });
+
+// ---------- yorug'lik ----------
+scene.add(new THREE.HemisphereLight('#a9c4ee', '#2a2420', 0.32));
+const key = new THREE.SpotLight('#ffd2a0', 55, 0, 0.42, 0.85, 2); key.position.set(-2.4, 4.6, 5.0); key.target.position.set(0, -0.3, 0); scene.add(key, key.target);
+const moon = new THREE.DirectionalLight('#9cc2ff', 2.2); moon.position.set(3, 4, -6); scene.add(moon);
+const fill = new THREE.PointLight('#ffe7cc', 2.2, 9, 2); fill.position.set(1.5, -1, 3.5); scene.add(fill);
+const rimL = new THREE.PointLight('#7cc8ff', 5, 7, 2); rimL.position.set(3.2, 1.5, -1.0); scene.add(rimL);
+
+// ---------- shakl yordamchilari ----------
+function rr(s, w, h, r) { const x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, 1.5 * Math.PI); return s; }
+const shp = (w, h, r) => rr(new THREE.Shape(), w, h, r);
+const pth = (w, h, r) => rr(new THREE.Path(), w, h, r);
+function ringGeo(w, h, r, b, d) { const s = shp(w, h, r); s.holes.push(pth(w - 2 * b, h - 2 * b, Math.max(0.05, r - b))); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2, curveSegments: 28 }); g.translate(0, 0, -d / 2); return g; }
+
+// ---------- kabina devori (oyna teshigi bilan) ----------
+const wall = new THREE.Group(); scene.add(wall);
+const mWall = new THREE.MeshStandardMaterial({ color: '#77706a', roughness: 0.62, metalness: 0 });
+{ const s = new THREE.Shape(); s.moveTo(-4, -5); s.lineTo(4, -5); s.lineTo(4, 5); s.lineTo(-4, 5); s.closePath(); s.holes.push(pth(1.86, 2.72, 0.84));
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.62, bevelEnabled: false, curveSegments: 36 }); g.translate(0, 0, -0.56); wall.add(new THREE.Mesh(g, mWall)); }
+const trim = new THREE.Mesh(ringGeo(2.2, 3.06, 1.0, 0.18, 0.08), new THREE.MeshStandardMaterial({ color: '#5a544d', roughness: 0.45 })); trim.position.z = 0.08; wall.add(trim);
+const shade = new THREE.Mesh(new THREE.BoxGeometry(1.84, 0.12, 0.05), new THREE.MeshStandardMaterial({ color: '#6a645c', roughness: 0.5 })); shade.position.set(0, 1.62, 0.04); wall.add(shade);
+for (const x of [-2.6, 2.6]) { const seam = new THREE.Mesh(new THREE.BoxGeometry(0.02, 10, 0.01), new THREE.MeshStandardMaterial({ color: '#4d4842' })); seam.position.set(x, 0, 0.065); wall.add(seam); }
+
+// ---------- 3 ta oyna qatlami ----------
+const PW = 1.62, PH = 2.5, PR = 0.74;
+const HOLE = new THREE.Vector2(0, -0.92);
+function makePane(rim, tint, op, withHole) {
+  const g = new THREE.Group();
+  const rimM = new THREE.MeshStandardMaterial({ color: rim, roughness: 0.32, metalness: 0.15, emissive: rim, emissiveIntensity: 0.12 });
+  g.add(new THREE.Mesh(ringGeo(PW, PH, PR, 0.07, 0.07), rimM));
+  const s = shp(PW - 0.1, PH - 0.1, PR - 0.05);
+  if (withHole) { const h = new THREE.Path(); h.absarc(HOLE.x, HOLE.y, 0.04, 0, Math.PI * 2, true); s.holes.push(h); }
+  const gg = new THREE.ExtrudeGeometry(s, { depth: 0.018, bevelEnabled: false, curveSegments: 28 }); gg.translate(0, 0, -0.009);
+  const glassM = new THREE.MeshStandardMaterial({ color: tint, roughness: 0.04, metalness: 0.0, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 0.7 });
+  const glass = new THREE.Mesh(gg, glassM); glass.renderOrder = 2; g.add(glass);
+  return { g, rimM, glassM, rim: new THREE.Color(rim), tint: new THREE.Color(tint), op };
+}
+const inner = makePane('#e9eef4', '#dfe7f0', 0.07, false); scene.add(inner.g);
+const middle = makePane('#7CC8FF', '#9fd4ff', 0.09, true); scene.add(middle.g);
+const outer = makePane('#F2C14E', '#ffe3a0', 0.07, false); scene.add(outer.g);
+// teshik: halqa + qorong'i ko'z
+const grom = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.016, 14, 40), new THREE.MeshStandardMaterial({ color: '#dfe6ee', metalness: 1, roughness: 0.22 }));
+grom.position.set(HOLE.x, HOLE.y, 0); middle.g.add(grom);
+const eye = new THREE.Mesh(new THREE.CircleGeometry(0.04, 32), new THREE.MeshBasicMaterial({ color: '#04070c', side: THREE.DoubleSide }));
+eye.position.set(HOLE.x, HOLE.y, 0.0); middle.g.add(eye);
+const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.07, 24), new THREE.MeshStandardMaterial({ color: '#d8342b', roughness: 0.45, emissive: '#3a0805' }));
+cap.rotation.x = Math.PI / 2; scene.add(cap);
+// qirov (bonus) — tashqi oyna ichki yuzida
+const frostTex = canvasTex(320, 500, (g, w, h) => {
+  g.beginPath(); g.roundRect(2, 2, w - 4, h - 4, w * 0.45); g.clip();
+  g.fillStyle = 'rgba(235,245,255,.42)'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2600; i++) { const x = rnd() * w, y = rnd() * h, r = 0.6 + rnd() * 2.6; g.fillStyle = `rgba(255,255,255,${0.25 + rnd() * 0.6})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1;
+  for (let i = 0; i < 140; i++) { const x = rnd() * w, y = rnd() * h, l = 6 + rnd() * 16; for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3 + rnd() * .2; g.beginPath(); g.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } }
+});
+const frost = new THREE.Mesh(new THREE.PlaneGeometry(PW - 0.12, PH - 0.12), new THREE.MeshBasicMaterial({ map: frostTex, transparent: true, opacity: 0, depthWrite: false }));
+frost.position.z = 0.03; frost.renderOrder = 3; outer.g.add(frost);
+
+// ---------- bosim strelkalari ----------
+function arrowSet(pane, color) {
+  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.35, emissive: color, emissiveIntensity: 0.55 });
+  const list = []; const geo = new THREE.ConeGeometry(0.06, 0.2, 14);
+  for (const x of [-0.42, 0, 0.42]) for (const y of [-0.62, -0.1, 0.42, 0.88]) { const a = new THREE.Mesh(geo, m); a.rotation.x = -Math.PI / 2; a.userData.p = [x, y]; a.visible = false; pane.g.add(a); list.push(a); }
+  return { m, list };
+}
+const arrM = arrowSet(middle, '#FF5A4E'), arrO = arrowSet(outer, '#F2C14E');
+
+// ---------- havo zarralari ----------
+const mAir = new THREE.MeshStandardMaterial({ color: '#a8dcff', roughness: 0.3, emissive: '#3b8cff', emissiveIntensity: 0.95 });
+const NA = 240; const air = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 10, 8), mAir, NA); scene.add(air);
+const A0 = []; for (let i = 0; i < NA; i++) A0.push({ b: [-1.7 + rnd() * 3.4, -1.7 + rnd() * 3.4, 0.35 + rnd() * 2.4], ph: rnd() * 6.28, flow: i < 70, g: [-0.55 + rnd() * 1.1, -1.0 + rnd() * 2.0, 0.15 + rnd() * 0.7], d: rnd() * 0.9 });
+const mMo = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.2, emissive: '#cfe6ff', emissiveIntensity: 0.8, transparent: true, opacity: 0.9 });
+const NM = 50; const moist = new THREE.InstancedMesh(new THREE.SphereGeometry(0.022, 8, 6), mMo, NM); scene.add(moist);
+const M0 = []; for (let i = 0; i < NM; i++) M0.push({ g: [-0.6 + rnd() * 1.2, -0.95 + rnd() * 1.9, 0.2 + rnd() * 0.6], d: rnd() * 1.1, up: [(-0.5 + rnd()) * 0.6, 0.3 + rnd() * 0.9, 0.5 + rnd() * 0.8] });
+const dm = new THREE.Object3D();
+
+// ---------- postprotsess ----------
+const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, cam));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.22, 0.45, 0.9));
+composer.addPass(new OutputPass());
+
+// ---------- kamera yo'li ----------
+const K = [
+  [0.0, [0.10, -0.62, 0.62], [0, -0.9, -0.22]],
+  [1.5, [0.18, -0.52, 1.2], [0, -0.9, -0.22]],
+  [3.6, [0.42, -0.02, 6.4], [0, -0.42, -0.2]],
+  [4.9, [0.2, 0.0, 6.1], [0, -0.36, 0]],
+  [6.4, [1.0, 0.15, 5.3], [0.25, -0.3, 0]],
+  [7.8, [2.8, 0.55, 5.0], [0.2, -0.3, -0.4]],
+  [9.4, [4.5, 0.75, 2.9], [0, -0.55, -0.85]],
+  [10.6, [3.7, 0.3, 2.1], [0, -0.5, -0.8]],
+  [12.0, [2.3, -0.35, 1.25], [0, -0.82, -0.5]],
+  [13.4, [3.3, 0.5, 3.5], [0, -0.15, -0.6]],
+  [16.0, [4.8, 1.0, 4.4], [0, -0.05, -0.9]],
+  [17.6, [4.3, 0.7, 3.5], [0, -0.15, -0.8]],
+  [18.6, [1.9, -0.45, 1.05], [0, -0.84, -0.45]],
+  [19.8, [2.4, -0.2, 1.7], [0, -0.7, -0.5]],
+  [21.2, [4.2, 0.5, 2.8], [0, -0.45, -0.9]],
+  [22.8, [3.5, 0.0, 2.1], [0, -0.5, -0.8]],
+  [24.2, [2.4, -0.5, 0.65], [0, -0.8, -0.9]],
+  [25.6, [3.1, 0.2, -0.35], [0, -0.25, -1.0]],
+  [27.0, [4.3, 0.6, 1.3], [0, -0.45, -0.9]],
+  [28.8, [3.7, 0.5, 3.1], [0, -0.4, -0.5]],
+  [30.2, [1.5, 0.1, 4.6], [0.05, -0.3, -0.25]],
+  [31.8, [0.6, -0.2, 3.4], [0, -0.42, -0.3]],
+  [33.3, [0.3, -0.32, 2.5], [0, -0.66, -0.25]],
+  [34.4, [0.2, -0.45, 1.6], [0, -0.86, -0.22]],
+  [36.0, [0.13, -0.58, 0.88], [0, -0.88, -0.22]],
+  [37.4, [0.10, -0.62, 0.62], [0, -0.9, -0.22]],
+  [38.7, [0.11, -0.61, 0.66], [0, -0.9, -0.22]],
+];
+function herm(t, idx) {
+  if (t <= K[0][0]) return K[0][idx]; const n = K.length; if (t >= K[n - 1][0]) return K[n - 1][idx];
+  let i = 0; while (K[i + 1][0] < t) i++;
+  const t0 = K[i][0], t1 = K[i + 1][0], h = t1 - t0, s = (t - t0) / h;
+  const tan = (j) => { if (j <= 0 || j >= n - 1) return [0, 0, 0]; const a = K[j - 1], b = K[j + 1]; return [0, 1, 2].map((c) => (b[idx][c] - a[idx][c]) / (b[0] - a[0]) * 0.85); };
+  const m0 = tan(i), m1 = tan(i + 1), p0 = K[i][idx], p1 = K[i + 1][idx];
+  const h00 = 2 * s ** 3 - 3 * s ** 2 + 1, h10 = s ** 3 - 2 * s ** 2 + s, h01 = -2 * s ** 3 + 3 * s ** 2, h11 = s ** 3 - s ** 2;
+  return [0, 1, 2].map((c) => h00 * p0[c] + h10 * h * m0[c] + h01 * p1[c] + h11 * h * m1[c]);
+}
+
+// ---------- yorliq langarlari ----------
+const tmpV = new THREE.Vector3();
+const loc = (pane, x, y, z = 0) => () => pane.g.localToWorld(new THREE.Vector3(x, y, z));
+const anchors = {
+  hole: loc(middle, HOLE.x, HOLE.y, 0.02), inner: loc(inner, 0.45, -0.55, 0.02), outerP: loc(outer, -0.6, -0.55, 0.03), midP: loc(middle, -0.6, -0.4, 0.03), outerC: loc(outer, 0.15, -0.3, 0.03),
+  cabin: () => new THREE.Vector3(0.35, 0.45, 0.9), outside: () => new THREE.Vector3(0.25, 0.75, -2.3), gap: () => new THREE.Vector3(0, -0.55, (middle.g.position.z + outer.g.position.z) / 2),
+};
+function P(name) { const f = anchors[name]; if (!f) return null; tmpV.copy(f()).project(cam); if (tmpV.z > 1) return null; return { x: (tmpV.x * 0.5 + 0.5) * W, y: (-tmpV.y * 0.5 + 0.5) * H }; }
+
+const RED = new THREE.Color('#FF5A4E');
+// ---------- vaqt ----------
+function setT(t) {
+  const p = herm(t, 1), q = herm(t, 2);
+  const hx = Math.sin(t * 1.7) * 0.004 + Math.sin(t * 3.1) * 0.002, hy = Math.cos(t * 1.3) * 0.004;
+  cam.position.set(p[0] + hx, p[1] + hy, p[2]); cam.lookAt(q[0], q[1], q[2]); cam.updateProjectionMatrix();
+  // devor chapga siljib ketadi va qaytadi
+  const wo = eio(cl((t - 7.3) / 1.2)) * (1 - eio(cl((t - 29.0) / 1.3)));
+  wall.position.x = -7.5 * wo; wall.visible = wo < 0.999;
+  // ichki (tirnalishdan himoya) oyna chiqib ketadi
+  const io = eio(cl((t - 6.5) / 1.3)) * (1 - eio(cl((t - 28.9) / 1.3)));
+  inner.g.position.set(2.7 * io, 0.25 * io, 1.3 * io); inner.g.rotation.y = -0.95 * io; inner.g.visible = io < 0.98;
+  const hl = ramp(t, 5.3, 5.7) * (1 - ramp(t, 7.4, 7.8));
+  inner.rimM.emissiveIntensity = 0.12 + 0.5 * hl; inner.glassM.opacity = inner.op + 0.12 * hl;
+  // qatlamlar ajraladi (exploded view)
+  const ex = eio(cl((t - 7.8) / 1.4)) * (1 - eio(cl((t - 28.9) / 1.2)));
+  middle.g.position.z = -0.22 - 0.08 * ex; outer.g.position.z = -0.44 - 1.2 * ex;
+  // gipotetik: teshik yo'q → ikkala oyna zo'riqadi
+  const st = ramp(t, 20.1, 20.5) * (1 - ramp(t, 22.6, 23.0));
+  for (const P_ of [middle, outer]) {
+    P_.rimM.color.copy(P_.rim).lerp(RED, st); P_.rimM.emissive.copy(P_.rim).lerp(RED, st); P_.rimM.emissiveIntensity = 0.12 + 0.35 * st;
+    P_.glassM.color.copy(P_.tint).lerp(RED, st * 0.7); P_.glassM.opacity = P_.op + 0.12 * st;
+    const b = 1 + 0.02 * st * (0.6 + 0.4 * Math.sin(t * 11)); P_.g.scale.set(b, b, 1);
+  }
+  const hm = ramp(t, 10.4, 10.8) * (1 - ramp(t, 12.4, 12.8)) + ramp(t, 27.1, 27.5) * (1 - ramp(t, 28.6, 29.0));
+  middle.rimM.emissiveIntensity += 0.45 * hm;
+  const ho = ramp(t, 25.3, 25.7) * (1 - ramp(t, 28.6, 29.0)); outer.rimM.emissiveIntensity += 0.5 * ho;
+  // tiqin
+  const capIn = eo((t - 19.95) / 0.3), capOff = cl((t - 22.6) / 0.6);
+  cap.visible = t > 19.95 && t < 23.2;
+  const hw = middle.g.localToWorld(new THREE.Vector3(HOLE.x, HOLE.y, 0));
+  cap.position.set(hw.x + capOff * 0.4, hw.y - capOff * capOff * 1.8, hw.z + 0.04 + capOff * 0.6 + (1 - capIn) * 0.4);
+  cap.scale.setScalar(0.3 + 0.7 * capIn); cap.rotation.z = capOff * 5;
+  // strelkalar
+  const aR = ramp(t, 20.2, 20.5) * (1 - ramp(t, 22.5, 22.8));
+  const aG = ramp(t, 25.2, 25.6) * (1 - ramp(t, 28.8, 29.1));
+  arrM.list.forEach((a, i) => { a.visible = aR > 0.01; a.scale.setScalar(aR); a.position.set(a.userData.p[0], a.userData.p[1], 0.2 + 0.05 * Math.sin(t * 8 + i)); });
+  arrO.list.forEach((a, i) => { const k = Math.max(aR, aG); a.visible = k > 0.01; a.scale.setScalar(k); a.position.set(a.userData.p[0], a.userData.p[1], 0.2 + 0.05 * Math.sin(t * 8 + i)); });
+  arrO.m.color.set(aG > aR ? '#F2C14E' : '#FF5A4E'); arrO.m.emissive.copy(arrO.m.color);
+  // kabina havosi
+  const av = ramp(t, 12.9, 14.4) * (1 - ramp(t, 28.7, 29.6));
+  const bal = ramp(t, 16.6, 17.0) * (1 - ramp(t, 17.9, 18.4));
+  const hf = middle.g.localToWorld(new THREE.Vector3(HOLE.x, HOLE.y, 0.12)), hb = middle.g.localToWorld(new THREE.Vector3(HOLE.x, HOLE.y, -0.12));
+  const mz = middle.g.position.z, oz = outer.g.position.z;
+  for (let i = 0; i < NA; i++) {
+    const a = A0[i]; let x = a.b[0] + Math.sin(t * 0.9 + a.ph) * 0.06, y = a.b[1] + Math.cos(t * 0.7 + a.ph) * 0.06, z = a.b[2] + Math.sin(t * 0.5 + a.ph * 2) * 0.05;
+    const sc = 1 + 0.35 * bal * (0.5 + 0.5 * Math.sin(t * 9 + a.ph)); z -= 0.25 * bal;
+    let s = av;
+    if (a.flow) {
+      const u = cl((t - 23.1 - a.d * 1.2) / 1.5); const gz = mz + (oz - mz) * a.g[2];
+      if (u > 0) {
+        if (u < 0.5) { const k = sm(u * 2); x += (hf.x - x) * k; y += (hf.y - y) * k; z += (hf.z - z) * k; }
+        else { const k = sm((u - 0.5) * 2); x = hb.x + (a.g[0] - hb.x) * k; y = hb.y + (a.g[1] - hb.y) * k; z = hb.z + (gz - hb.z) * k; }
+        if (u >= 1) { x = a.g[0] + Math.sin(t * 0.9 + a.ph) * 0.04; y = a.g[1] + Math.cos(t * 0.7 + a.ph) * 0.04; z = gz; }
+      }
+    }
+    dm.position.set(x, y, z); const near = sm((dm.position.distanceTo(cam.position) - 1.3) / 0.8); dm.scale.setScalar(s * sc * near); dm.updateMatrix(); air.setMatrixAt(i, dm.matrix);
+  }
+  air.instanceMatrix.needsUpdate = true; air.visible = av > 0.005;
+  // bonus: qirov va namlik teshikdan chiqadi
+  const fr = ramp(t, 29.9, 30.7) * (1 - ramp(t, 31.5, 32.8)); frost.material.opacity = 0.95 * fr;
+  let mv = false;
+  for (let i = 0; i < NM; i++) {
+    const m = M0[i]; const u = cl((t - 30.6 - m.d) / 1.3); const vis = ramp(t, 30.0, 30.4) * (1 - ramp(t, 33.0, 33.5));
+    const gz = mz + (oz - mz) * m.g[2]; let x = m.g[0], y = m.g[1], z = gz, a = 1;
+    if (u > 0) {
+      if (u < 0.45) { const k = sm(u / 0.45); x += (hb.x - x) * k; y += (hb.y - y) * k; z += (hb.z - z) * k; }
+      else { const k = (u - 0.45) / 0.55; x = hf.x + m.up[0] * k; y = hf.y + m.up[1] * k; z = hf.z + m.up[2] * k; a = 1 - sm(k); }
+    }
+    const sc = vis * a * (u >= 1 ? 0 : 1); if (sc > 0.01) mv = true;
+    dm.position.set(x, y, z); dm.scale.setScalar(sc); dm.updateMatrix(); moist.setMatrixAt(i, dm.matrix);
+  }
+  moist.instanceMatrix.needsUpdate = true; moist.visible = mv;
+  composer.render();
+  OV.update(t, P);
+}
+window.setT = setT;
+OV.init(window.STORY);
+document.fonts.ready.then(() => { setT(0); window.READY = true; });
+</script></body></html>

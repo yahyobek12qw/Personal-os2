@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Fr';font-weight:900;src:url(file:///home/claude/video1/node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2)}
+@font-face{font-family:'Fr';font-weight:900;font-style:italic;src:url(file:///home/claude/video1/node_modules/@fontsource/fraunces/files/fraunces-latin-900-italic.woff2)}
+@font-face{font-family:'Elite';src:url(file:///home/claude/video1/node_modules/@fontsource/special-elite/files/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:'Cav';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#17130f;position:relative}
+.abs{position:absolute}
+#bg{left:-200px;top:-150px;width:1480px;height:2220px;background:url(blur_src.jpg) center/cover;filter:blur(38px) brightness(.55) sepia(.35);opacity:.55}
+#vig{inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 0,rgba(0,0,0,.25) 55%,rgba(0,0,0,.78) 100%)}
+#grain{inset:0;opacity:.13;mix-blend-mode:overlay}
+.mark{left:64px;top:96px;font-family:'Elite';font-size:30px;letter-spacing:7px;color:#e9dcc0;opacity:.6}
+.sar{left:60px;top:150px;width:960px;font-family:'Fr';font-weight:900;font-size:132px;line-height:1.0;color:#f6efe2;letter-spacing:-2px;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+.sar i{font-style:italic;color:#D4A537}
+/* asosiy surat (bosma nusxa) */
+#print{left:118px;top:478px;width:844px;padding:22px 22px 26px;background:#f1ece0;transform:rotate(-2.4deg);box-shadow:0 30px 60px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.4)}
+#print img{display:block;width:800px;height:1013px;filter:contrast(1.04)}
+#print .paper{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply}
+.tape{position:absolute;width:190px;height:58px;background:rgba(232,220,184,.78);box-shadow:0 2px 6px rgba(0,0,0,.25);clip-path:polygon(0 8%,6% 0,12% 10%,20% 2%,28% 9%,36% 1%,44% 8%,52% 0,60% 9%,68% 2%,76% 10%,84% 1%,92% 8%,100% 0,100% 92%,94% 100%,86% 90%,78% 99%,70% 91%,62% 100%,54% 92%,46% 99%,38% 90%,30% 100%,22% 91%,14% 99%,6% 92%,0 100%)}
+#dymo{right:30px;top:24px;background:#151515;color:#f3f3f3;font-family:'Elite';font-size:38px;letter-spacing:3px;padding:10px 22px 6px;border-radius:6px;transform:rotate(1.6deg);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);text-shadow:0 1px 0 rgba(0,0,0,.6)}
+/* samolyot polaroid */
+#pol{left:556px;top:1086px;width:474px;padding:20px 20px 74px;background:#f3eee3;transform:rotate(5deg);box-shadow:0 24px 44px rgba(0,0,0,.6)}
+#pol img{display:block;width:434px;height:209px}
+#pol .h{position:absolute;right:26px;bottom:12px;font-family:'Cav';font-weight:700;font-size:46px;color:#2b241b}
+/* indeks kartochka */
+#card{left:66px;top:1296px;width:548px;padding:22px 30px 26px;background:#efe6d0;transform:rotate(-3.5deg);box-shadow:0 22px 40px rgba(0,0,0,.55);background-image:repeating-linear-gradient(180deg,transparent 0,transparent 53px,rgba(70,110,160,.28) 53px,rgba(70,110,160,.28) 55px)}
+#card .t{font-family:'Cav';font-weight:700;font-size:40px;color:#b3261e;line-height:1;margin-bottom:6px}
+#card .r{font-family:'Elite';font-size:35px;color:#27211a;line-height:55px;white-space:nowrap}
+#card .r b{font-weight:400;position:relative}
+#card .r b.x::after{content:'';position:absolute;left:-6px;right:-6px;top:52%;height:6px;background:#c42a1f;border-radius:3px;transform:rotate(-3deg);opacity:.92}
+</style></head><body>
+<div id="bg" class="abs"></div>
+<svg id="grain" class="abs" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div id="vig" class="abs"></div>
+
+<div class="abs mark">INKFRAME</div>
+<div class="abs sar">He got lost.<br><i>On purpose?</i></div>
+
+<div id="print" class="abs">
+  <img src="hero.jpg">
+  <svg class="paper" width="844" height="1061"><filter id="p"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#p)"/></svg>
+  <svg class="abs" style="left:0;top:0" width="844" height="1061" viewBox="0 0 844 1061">
+    <path d="M318 74 C392 70 418 132 414 186 C410 252 360 292 306 288 C246 284 214 226 220 170 C226 112 270 80 330 82 C352 83 368 90 380 100" fill="none" stroke="#c8261c" stroke-width="8" stroke-linecap="round" opacity=".92"/>
+  </svg>
+  <div class="tape" style="left:-40px;top:-22px;transform:rotate(-24deg)"></div>
+  <div class="tape" style="right:-46px;top:-16px;transform:rotate(28deg)"></div>
+  <div id="dymo" class="abs">DOUGLAS CORRIGAN · 1938</div>
+</div>
+
+<div id="pol" class="abs">
+  <img src="plane.jpg">
+  <div class="tape" style="left:140px;top:-30px;width:170px;transform:rotate(-4deg)"></div>
+  <div class="h">his plane — built 1929</div>
+</div>
+
+<div id="card" class="abs">
+  <div class="t">case note</div>
+  <div class="r">FLIGHT PLAN: <b class="x">CALIFORNIA</b></div>
+  <div class="r">LANDED: &nbsp;DUBLIN, IRELAND</div>
+  <div class="r">IN THE AIR: 28 HRS 13 MIN</div>
+</div>
+<script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

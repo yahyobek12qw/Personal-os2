@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/fredoka/600.css"><link rel="stylesheet" href="node_modules/@fontsource/fredoka/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fraunces/900.css"><link rel="stylesheet" href="node_modules/@fontsource/fraunces/900-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter/700.css"><link rel="stylesheet" href="node_modules/@fontsource/inter/800.css">
+<style>
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#ov{position:absolute;inset:0}
+.lines{position:absolute;left:0;top:0}
+/* A — yorqin studiya */
+.hA{position:absolute;left:0;right:0;top:296px;text-align:center;font:700 104px/1.04 Fredoka;color:#fff;-webkit-text-stroke:20px #0c2340;paint-order:stroke fill;letter-spacing:.005em}
+.hA span{display:block}.hA b{color:#FFE234;font-weight:700}
+.subA{position:absolute;left:0;right:0;top:1296px;text-align:center;font:700 84px/1 Fredoka;color:#fff;-webkit-text-stroke:18px #0c2340;paint-order:stroke fill}
+.subA b{color:#FFE234;font-weight:700}
+.chipA{position:absolute;left:50%;top:306px;transform:translateX(-50%);white-space:nowrap;font:700 58px/1 Fredoka;color:#fff;background:#E5352B;border:8px solid #0c2340;border-radius:30px;padding:20px 38px 24px}
+.pillA{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;font:700 44px/1.05 Fredoka;color:#0c2340;background:#fff;border:7px solid #0c2340;border-radius:24px;padding:12px 22px 16px}
+.pillA.blue{background:#8FD3FF}.pillA.red{background:#FF8A5C}.pillA.yellow{background:#FFE234}
+.inset{position:absolute;border-radius:50%;overflow:hidden;border:11px solid #FFE234;outline:9px solid #0c2340;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.stB .inset{border:6px solid #FFC857;outline:3px solid rgba(6,12,22,.55)}
+/* B — iliq x-ray */
+.stB::before{content:"";position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(8,14,24,.66),rgba(8,14,24,.42) 70%,rgba(8,14,24,0))}
+.kB{position:absolute;left:64px;top:300px;font:700 26px/1 Inter;letter-spacing:.2em;color:#FFC857}
+.kB span{display:inline-block;width:44px;height:4px;background:#FFC857;vertical-align:middle;margin-right:16px;border-radius:2px}
+.hB{position:absolute;left:60px;right:60px;top:346px;font:900 116px/1.02 Fraunces;color:#fff;letter-spacing:-.012em;text-shadow:0 6px 28px rgba(0,0,0,.5)}
+.hB span{display:block}.hB i{font-style:italic;color:#FFC857}.hB i.cy{color:#6CCBFF}
+.labB{position:absolute;transform:translate(0,-50%);white-space:nowrap;font:800 27px/1.22 Inter;letter-spacing:.07em;color:#fff;background:rgba(8,14,24,.82);border:2px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 16px 12px 14px}
+.labB.l{transform:translate(-100%,-50%)}
+.labB i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:13px;vertical-align:-1px}
+.subB{position:absolute;left:60px;right:60px;top:1300px;text-align:center;font:800 68px/1.2 Inter;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.8)}
+.subB b{background:#FFC857;color:#1a1206;border-radius:16px;padding:2px 18px 6px;text-shadow:none;font-weight:800}
+.hB .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}.hB .ln>span{display:inline-block}
+.hB i.rd{color:#FF6B5E}.hB i.or{color:#FF9A5A}
+.labB{transform-origin:left center}
+.day{position:absolute;right:60px;top:292px;font:800 54px/1 Inter;color:#fff;background:rgba(8,14,24,.82);border:2px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 22px 16px;min-width:96px;text-align:center}
+.day small{display:block;font:700 20px/1 Inter;letter-spacing:.22em;color:#FFC857;margin-bottom:8px}
+.day.hot{border-color:#FF9A5A;color:#FFB48A}
+.scan{position:absolute;width:8px;border-radius:4px;background:#FFE7A8;box-shadow:0 0 26px 8px rgba(255,200,87,.75);opacity:0}
+</style></head><body><div id="stage"><div id="ov"></div></div><script src="vo/vaqt.js"></script><script type="module" src="dist/film.js"></script></body></html>

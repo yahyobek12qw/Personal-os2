@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Nu';font-weight:800;src:url(file:///home/claude/video1/node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2)}
+@font-face{font-family:'Nu';font-weight:900;src:url(file:///home/claude/video1/node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2)}
+@font-face{font-family:'In';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#111;position:relative;font-family:'Nu',sans-serif}
+.abs{position:absolute}
+#vq{left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#v{width:1080px;height:1920px;display:block;transform-origin:50% 45%}
+#g1{left:0;top:0;width:1080px;height:760px;background:linear-gradient(180deg,rgba(12,16,22,.86) 0,rgba(12,16,22,.6) 340px,rgba(12,16,22,0) 620px)}
+#g2{left:0;top:1000px;width:1080px;height:920px;background:linear-gradient(0deg,rgba(12,16,22,.72) 0,rgba(12,16,22,.4) 450px,rgba(12,16,22,0) 920px)}
+#tint{left:0;top:0;width:1080px;height:1920px;opacity:0}
+.badge{left:64px;top:150px;background:#2EC4B6;color:#0c1f1d;font-weight:900;font-size:38px;letter-spacing:1px;padding:8px 22px 6px;border-radius:14px}
+#hook{left:62px;top:216px;width:960px;font-weight:900;font-size:104px;line-height:1.02;color:#fff;letter-spacing:-1px;text-shadow:0 4px 18px rgba(0,0,0,.45);transform-origin:0 50%}
+#hook .w{color:#FF6B6B;white-space:nowrap}
+.bub{background:#fff;border-radius:34px;padding:22px 30px 20px;box-shadow:0 14px 34px rgba(0,0,0,.35);transform-origin:50% 100%}
+.bub .en{font-family:'In';font-weight:700;font-size:50px;color:#1F2937;line-height:1.15}
+.bub .uz{font-family:'Nu';font-weight:800;font-size:35px;color:#6b7280;margin-top:6px}
+.who{font-family:'Nu';font-weight:900;font-size:30px;letter-spacing:1px;margin-bottom:4px}
+#bb .who{color:#2EC4B6}
+#bb .tail{position:absolute;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:40px solid #fff;bottom:-34px}
+#cb{right:60px;top:1230px;width:820px}
+#cb.x{background:#fff5f5;border:5px solid #FF6B6B}
+#cb.x .en{color:#9b2c2c}
+#cb.ok{background:#e8fbf8;border:5px solid #2EC4B6}
+#cb .ic{position:absolute;left:-34px;top:-30px;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35);border:5px solid #fff}
+#cb.x .ic{background:#FF6B6B}#cb.ok .ic{background:#2EC4B6}
+#cb.x .who{color:#FF6B6B}#cb.ok .who{color:#139488}
+#strike{position:absolute;left:24px;top:94px;height:7px;background:#FF6B6B;border-radius:4px;transform-origin:0 50%}
+.tag{display:inline-block;font-family:'Nu';font-weight:900;font-size:28px;padding:4px 14px 2px;border-radius:10px;margin-left:10px;vertical-align:middle;background:#2EC4B6;color:#0c1f1d}
+#stress{right:60px;top:1488px;width:820px;text-align:center;font-family:'In';font-weight:700;font-size:46px;color:#fff;letter-spacing:1px;text-shadow:0 3px 10px rgba(0,0,0,.6)}
+#stress span{opacity:.45;transition:none}
+#stress span.on{opacity:1;color:#7ff0e5}
+#lbl{left:200px;top:1140px;font-family:'Nu';font-weight:900;font-size:46px;color:#fff;background:rgba(12,16,22,.7);padding:8px 22px 6px;border-radius:14px}
+/* yakun */
+#rq{left:0;top:0;width:1080px;height:1920px;opacity:0}
+#rbg{left:-40px;top:-40px;width:1160px;height:2000px;background:url(s9.jpg) center/cover;filter:blur(16px) brightness(.5)}
+#rcard{left:60px;top:300px;width:960px;background:#fff;border-radius:40px;padding:40px 44px 30px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+#rcard .t{font-weight:900;font-size:62px;color:#1F2937;margin-bottom:18px}
+#rcard .t b{color:#2EC4B6}
+.row{display:flex;align-items:flex-start;gap:20px;padding:16px 0;border-top:2px solid #eef2f4}
+.row .c{flex:0 0 52px;height:52px;border-radius:50%;background:#2EC4B6;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.row .en{font-family:'In';font-weight:700;font-size:44px;color:#1F2937;line-height:1.15}
+.row .uz{font-weight:800;font-size:32px;color:#6b7280;margin-top:2px}
+#save{left:60px;top:1330px;display:flex;align-items:center;gap:18px;background:#2EC4B6;color:#0c1f1d;font-weight:900;font-size:50px;padding:16px 34px 12px;border-radius:999px}
+#next{left:64px;top:1440px;font-weight:800;font-size:44px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+#next b{color:#FFD166}
+</style></head><body>
+<div id="vq" class="abs"><img id="v" src="s1/0001.jpg"></div>
+<div id="tint" class="abs"></div>
+<div id="g1" class="abs"></div>
+<div id="g2" class="abs"></div>
+
+<div id="hook" class="abs">Kafeda <span class="w">«I want…»</span><br>demang!</div>
+
+<div id="bb" class="abs bub" style="opacity:0">
+  <div class="who">BARISTA</div>
+  <div class="en" id="bbEn"></div>
+  <div class="uz" id="bbUz"></div>
+  <div class="tail" id="bbTail"></div>
+</div>
+
+<div id="lbl" class="abs" style="opacity:0">Yoki oddiyroq:</div>
+<div id="cb" class="abs bub" style="opacity:0">
+  <div class="ic" id="cbIc"></div>
+  <div class="who">SIZ</div>
+  <div class="en" id="cbEn"></div>
+  <div class="uz" id="cbUz"></div>
+  <div id="strike"></div>
+</div>
+<div id="stress" class="abs" style="opacity:0"><span>I'd</span> <span>LIKE</span> <span>a</span> <span>COF·fee,</span> <span>PLEASE.</span></div>
+
+<div id="rq" class="abs">
+  <div id="rbg" class="abs"></div>
+  <div id="rcard" class="abs">
+    <div class="t">Kafeda: <b>4 ibora</b></div>
+    <div class="row" id="r1"><div class="c"><svg width="30" height="26" viewBox="0 0 38 34"><path d="M5 18 L15 27 L33 7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="en">I’d like a coffee, please.</div><div class="uz">Bitta kofe olsam.</div></div></div>
+    <div class="row" id="r2"><div class="c"><svg width="30" height="26" viewBox="0 0 38 34"><path d="M5 18 L15 27 L33 7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="en">Can I get a latte?</div><div class="uz">Latte olsam bo‘ladimi?</div></div></div>
+    <div class="row" id="r3"><div class="c"><svg width="30" height="26" viewBox="0 0 38 34"><path d="M5 18 L15 27 L33 7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="en">For here or to go?</div><div class="uz">Shu yerdami yoki olib ketasizmi?</div></div></div>
+    <div class="row" id="r4"><div class="c"><svg width="30" height="26" viewBox="0 0 38 34"><path d="M5 18 L15 27 L33 7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="en">To go, please.</div><div class="uz">Olib ketaman.</div></div></div>
+  </div>
+  <div id="save" class="abs"><svg width="34" height="44" viewBox="0 0 46 60"><path d="M4 4 H42 V56 L23 42 L4 56 Z" fill="#0c1f1d"/></svg>Saqlab qo‘ying</div>
+  <div id="next" class="abs">Keyingi chorshanba: <b>hisobni so‘rash</b></div>
+</div>
+<div class="abs badge" id="badge">8-DARS · KAFE</div>
+
+<script>
+const $ = (i) => document.getElementById(i);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eBack = (x) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .28) => (t < t0 ? 0 : eBack(p(t, t0, t0 + d)));
+const X = '<svg width="34" height="34" viewBox="0 0 34 34"><path d="M7 7 L27 27 M27 7 L7 27" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>';
+const OK = '<svg width="38" height="34" viewBox="0 0 38 34"><path d="M5 18 L15 27 L33 7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// sahnalar: [t0, t1, papka, kadrlar soni, zoom0, zoom1, originY%]
+const SC = [[0, 4.0, 's1', 124, 1.0, 1.07, 45], [4.0, 5.6, 's2', 53, 1.04, 1.0, 40], [5.6, 9.1, 's3', 109, 1.12, 1.2, 45], [9.1, 15.0, 's4', 180, 1.0, 1.08, 50],
+  [15.0, 17.7, 's5', 84, 1.0, 1.1, 40], [17.7, 21.7, 's6', 124, 1.0, 1.06, 40], [21.7, 23.1, 's7', 45, 1.2, 1.25, 45], [23.1, 24.4, 's8', 43, 1.0, 1.05, 40]];
+// barista pufakchasi: [t0, t1, en, uz, left, top, width, tailLeft]
+const BB = [[4.05, 5.6, 'Hi! What can I get you?', 'Salom! Sizga nima beray?', 60, 330, 720, 560],
+  [17.85, 21.7, 'For here or to go?', 'Shu yerdami yoki olib ketasizmi?', 60, 330, 760, 560],
+  [23.25, 24.4, 'Here you go!', 'Mana, marhamat.', 240, 200, 560, 470]];
+// mijoz pufakchasi: [t0, t1, turi, en, uz, uz0]
+const CB = [[5.7, 9.1, 'x', 'I want coffee.', 'juda keskin eshitiladi', 7.0], [9.3, 15.0, 'ok', 'I’d like a coffee, please.', 'Bitta kofe olsam. <span class="tag">A1</span>', 9.6],
+  [16.2, 17.7, 'ok', 'Can I get a latte?', 'Latte olsam bo‘ladimi? <span class="tag">kundalik</span>', 16.4], [21.85, 23.1, 'ok', 'To go, please.', 'Olib ketaman.', 22.0]];
+let curImg = '', bbKey = -1, cbKey = -1;
+
+window.kadr = async function (t) {
+  // video kadr
+  let s = SC.find((q) => t >= q[0] && t < q[1]);
+  const rq = $('rq');
+  if (s) {
+    const n = Math.round(cl(Math.floor((t - s[0]) * 30) + 1, 1, s[3])); const src = `${s[2]}/${String(n).padStart(4, '0')}.jpg`;
+    if (src !== curImg) { curImg = src; const im = $('v'); im.src = src; await im.decode(); }
+    const k = p(t, s[0], s[1]); const punch = 1 + .05 * (1 - eOut(p(t, s[0], s[0] + .25)));
+    const im = $('v'); im.style.transformOrigin = `50% ${s[6]}%`; im.style.transform = `scale(${(s[4] + (s[5] - s[4]) * k) * punch})`;
+  }
+  // yakun
+  const r0 = 24.4; rq.style.opacity = t >= r0 ? 1 : 0;
+  if (t >= r0) {
+    $('rcard').style.transform = `translateY(${(1 - eOut(p(t, r0, r0 + .35))) * 120}px)`; $('rcard').style.opacity = eOut(p(t, r0, r0 + .25));
+    [['r1', 24.6], ['r2', 24.8], ['r3', 25.0], ['r4', 25.2]].forEach(([id, t0]) => { const e = $(id); e.style.opacity = eOut(p(t, t0, t0 + .2)); e.style.transform = `translateX(${(1 - eOut(p(t, t0, t0 + .25))) * 40}px)`; });
+    $('save').style.opacity = t >= 24.5 ? 1 : 0; $('save').style.transform = `scale(${pop(t, 24.5, .3)})`; $('save').style.transformOrigin = '0 50%';
+    $('next').style.opacity = eOut(p(t, 25.7, 25.95));
+  }
+  // gradientlar
+  $('g1').style.opacity = t < 4.0 ? 1 : t < r0 ? .55 : 0;
+  $('g2').style.opacity = t < r0 ? 1 : 0;
+  $('badge').style.opacity = t < r0 ? 1 : 0;
+  // xuk
+  const hk = $('hook'); hk.style.opacity = t < 4.0 ? 1 : 0; hk.style.transform = `scale(${t < .01 ? 1 : 1})`;
+  // barista
+  const bi = BB.findIndex((q) => t >= q[0] && t < q[1]); const bb = $('bb');
+  if (bi >= 0) { const q = BB[bi]; if (bi !== bbKey) { bbKey = bi; $('bbEn').textContent = q[2]; $('bbUz').textContent = q[3]; bb.style.left = q[4] + 'px'; bb.style.top = q[5] + 'px'; bb.style.width = q[6] + 'px'; $('bbTail').style.left = (q[7] - q[4]) + 'px'; }
+    bb.style.opacity = 1; bb.style.transform = `scale(${pop(t, q[0], .28)})`; } else bb.style.opacity = 0;
+  // mijoz
+  const ci = CB.findIndex((q) => t >= q[0] && t < q[1]); const cb = $('cb');
+  if (ci >= 0) { const q = CB[ci]; if (ci !== cbKey) { cbKey = ci; cb.className = 'abs bub ' + q[2]; $('cbIc').innerHTML = q[2] === 'x' ? X : OK; $('cbEn').innerHTML = '<span id="cbT">' + q[3] + '</span>'; $('cbUz').innerHTML = q[4]; }
+    cb.style.opacity = 1; const sh = q[2] === 'x' && t < q[0] + .5 ? Math.sin((t - q[0]) * 60) * 10 * (1 - p(t, q[0], q[0] + .5)) : 0;
+    cb.style.transform = `translateX(${sh}px) scale(${pop(t, q[0], .28)})`;
+    $('cbUz').style.opacity = t >= q[5] ? 1 : 0;
+    const st = $('strike'); if (q[2] === 'x') { st.style.opacity = 1; st.style.width = ($('cbT').offsetWidth + 8) + 'px'; st.style.left = ($('cbT').offsetLeft - 4) + 'px'; st.style.top = ($('cbEn').offsetTop + 32) + 'px'; st.style.transform = `scaleX(${eOut(p(t, 6.85, 7.15))})`; } else st.style.opacity = 0;
+  } else cb.style.opacity = 0;
+  // talaffuz qatori
+  const sr = $('stress'); sr.style.opacity = t >= 11.1 && t < 15.0 ? 1 : 0;
+  const W = [11.15, 11.45, 11.95, 12.15, 12.75]; [...sr.children].forEach((e, i) => e.classList.toggle('on', t >= W[i] && t < 15));
+  // "Yoki oddiyroq"
+  const lb = $('lbl'); lb.style.opacity = t >= 15.15 && t < 17.7 ? 1 : 0; lb.style.transform = `scale(${pop(t, 15.15, .25)})`;
+  // rang pulsi
+  const tn = $('tint'); let a = 0, c = '#FF6B6B';
+  if (t >= 5.7 && t < 6.1) { a = .28 * (1 - p(t, 5.7, 6.1)); c = '#FF6B6B'; }
+  if (t >= 9.3 && t < 9.7) { a = .22 * (1 - p(t, 9.3, 9.7)); c = '#2EC4B6'; }
+  tn.style.background = c; tn.style.opacity = a;
+  return true;
+};
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => 0))]).then(() => { document.body.dataset.ok = 1; });
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Be';src:url(file:///home/claude/video1/node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:'Pf';font-weight:900;font-style:italic;src:url(file:///home/claude/video1/node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:'Cp';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+@font-face{font-family:'In';font-weight:700;src:url(file:///home/claude/video1/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 40%,#2a1f33 0,#140f19 60%,#0b080e 100%)}
+.abs{position:absolute}
+.tag{left:64px;top:150px;background:#FFC83D;color:#140f19;font-family:'Be';font-size:52px;letter-spacing:3px;padding:6px 22px 0;border-radius:8px}
+.sar{left:60px;top:226px;width:980px;font-family:'Be';font-size:168px;line-height:.9;color:#F4ECD8;letter-spacing:1px;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.sar .y{color:#FFC83D}
+.sub{left:64px;top:546px;font-family:'In';font-weight:700;font-size:38px;color:#F4ECD8;opacity:.85}
+.strip{left:0;width:1080px;height:46px;background:#060407;display:flex;gap:26px;align-items:center;padding-left:14px}
+.strip i{display:block;flex:0 0 30px;height:20px;border-radius:5px;background:#2b2430}
+#pn{left:0;top:658px;width:1080px;height:818px;background:url(p_30.125.jpg) /* Commons: Steamboat Bill Jr. (1928) by Charles Riesner.webm, ~59 daqiqa, 1426x1080 -> 1080x818 */ center/cover}
+#pnv{left:0;top:658px;width:1080px;height:818px;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+.ttl{left:64px;top:1572px;font-family:'Pf';font-weight:900;font-style:italic;font-size:58px;color:#F4ECD8}
+.att{left:66px;top:1650px;font-family:'Cp';font-weight:700;font-size:26px;color:#a99fb3;letter-spacing:1px}
+.lb{font-family:'Cp';font-weight:700;font-size:32px;padding:8px 16px 6px;border-radius:6px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.ly{background:#FFC83D;color:#140f19}
+.lr{background:#E63946;color:#fff}
+#grain{left:0;top:0;width:1080px;height:1920px;opacity:.10;mix-blend-mode:overlay}
+</style></head><body>
+<div class="abs tag">KADR SIRI · 01</div>
+<div class="abs sar">Bu devor<br><span class="y">rostdan qulagan</span></div>
+<div class="abs sub">Kompyuter grafikasi yo‘q. Dublyor yo‘q. 1928-yil.</div>
+
+<div class="abs strip" style="top:612px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="pn" class="abs"></div>
+<div id="pnv" class="abs"></div>
+<div class="abs strip" style="top:1476px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity=".7"/></filter>
+  <marker id="ay" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#FFC83D"/></marker></defs>
+  <g filter="url(#s)" fill="none" stroke="#FFC83D">
+    <rect x="470" y="938" width="102" height="112" rx="4" stroke-width="7" stroke-dasharray="16 10"/>
+    <path d="M521 1056 L527 1150" stroke-width="7" stroke-dasharray="14 10" marker-end="url(#ay)"/>
+    <ellipse cx="532" cy="1292" rx="80" ry="128" stroke-width="8"/>
+  </g>
+</svg>
+<div class="abs lb ly" style="left:236px;top:962px">DERAZA ↘</div>
+<div class="abs lb ly" style="left:634px;top:1266px">BUSTER KEATON</div>
+<div class="abs lb lr" style="left:760px;top:740px">≈ 2 TONNA</div>
+
+<div class="abs ttl">Steamboat Bill, Jr.</div>
+<div class="abs att">1928 · BUSTER KEATON, CHARLES REISNER · UNITED ARTISTS</div>
+
+<svg id="grain" class="abs" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>
+<script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

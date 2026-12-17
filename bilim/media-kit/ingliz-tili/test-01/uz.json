@@ -1,0 +1,8 @@
+[
+ {"matn": "Kafeda kofe buyurtma qilayotganda ko'pchilik shu xatoni qiladi.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.3},
+ {"matn": "Bu juda keskin eshitiladi. Bunday deng:", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.3},
+ {"matn": "Bitta kofe olsam, degani.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.3},
+ {"matn": "Yoki oddiyroq:", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.3},
+ {"matn": "Shu yerdami yoki olib ketasizmi?", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.3},
+ {"matn": "Saqlab qo'ying. Keyingi chorshanba — hisobni so'rash.", "hissiyot": "xotirjam", "tezlik": 1.05, "pauza": 0.3}
+]

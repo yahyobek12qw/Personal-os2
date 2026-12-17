@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>Mono namuna — «Janjaldan keyingi sukut»</title>
+<script src="mono-kit.js"></script></head>
+<body><script>
+// Namuna (2026-12-13): 6 sahna, ~32 s. Yangi videoda faqat SAHNA ro'yxati, yozuvlar va subtitr vaqtlari o'zgaradi;
+// vaqtlar ovoz-rejissyor chiqargan satr vaqtlaridan olinadi (vo/vaqt.js).
+const M = MONO, W = M.W;
+M.sahnalar([
+  // 1. HOOK (0–3,2 s): natija birinchi — ikkovi orqama-orqa, orada qizil devor. Yozuv — savol.
+  { bosh: 0, oxir: 3.2, kamera: { z0: 1.18, z1: 1.05 }, yozuv: "Oilani janjal emas,\n<b>sukut sovitadi</b>",
+    chiz: (p) => M.divan({ x: W / 2, y: 1240 }) + M.odam({ x: 330, y: 1240, poz: "otir", yon: -1, qol: "kokrak", ifoda: "jahl" }) +
+      M.odam({ x: 750, y: 1240, poz: "otir", yon: 1, jins: "a", qol: "kokrak", ifoda: "xafa" }) + M.devor({ x: W / 2, y: 1150, n: 8 }) },
+  // 2. Janjal (3,2–8 s): ikkovi yuzma-yuz, pufakchalar
+  { bosh: 3.2, oxir: 8, kamera: { z0: 1, z1: 1.06, y0: 0, y1: -20 },
+    chiz: (p) => M.odam({ x: 340, y: 1250, yon: 1, qol: "uzat", ifoda: "jahl", yoz: p * 3 }) + M.odam({ x: 740, y: 1250, yon: -1, jins: "a", qol: "uzat", ifoda: "jahl", yoz: p * 3 - 0.3 }) +
+      M.pufak({ x: 330, y: 560, w: 380, h: 150, matn: "Men haqman!", yoz: p * 4 - 1 }) + M.pufak({ x: 750, y: 760, w: 380, h: 150, matn: "Yo'q, men!", yoz: p * 4 - 2 }) },
+  // 3. Sukut (8–14 s): har biri o'z burchagida, devor g'ishtma-g'isht o'sadi
+  { bosh: 8, oxir: 14, kamera: { z0: 1.05, z1: 1 }, yozuv: "Har jim kun —\n<b>orada bitta g'isht</b>",
+    chiz: (p) => M.odam({ x: 300, y: 1250, yon: -1, qol: "telefon", ifoda: "charchoq" }) + M.odam({ x: 780, y: 1250, poz: "egilgan", yon: 1, jins: "a", qol: "pastda", ifoda: "xafa" }) +
+      M.devor({ x: W / 2, y: 1250, n: 1 + p * 9 }) },
+  // 4. Burilish (14–20 s): erkak bir qadam qo'yadi
+  { bosh: 14, oxir: 20, kamera: { z0: 1, z1: 1.12, x0: 0, x1: 60 },
+    chiz: (p) => M.devor({ x: W / 2, y: 1250, n: 10 - Math.floor(p * 4) }) + M.odam({ x: 300 + p * 120, y: 1250, yon: 1, qol: "uzat", ifoda: "xotirjam" }) +
+      M.odam({ x: 780, y: 1250, yon: -1, jins: "a", qol: "pastda", ifoda: "hayron" }) + M.pufak({ x: 390, y: 640, w: 440, h: 150, matn: "Choy damlaymi?", yoz: p * 3 - 1 }) },
+  // 5. Saboq (20–27 s): devor qulaydi, yurak
+  { bosh: 20, oxir: 27, kamera: { z0: 1.12, z1: 1 }, yozuv: "Birinchi gapirgan\n<b>yutqazmaydi</b>",
+    chiz: (p) => M.devor({ x: W / 2, y: 1250, n: Math.max(0, 6 - p * 12) }) + M.odam({ x: 380, y: 1250, yon: 1, qol: "uzat", ifoda: "kulgu" }) +
+      M.odam({ x: 700, y: 1250, yon: -1, jins: "a", qol: "uzat", ifoda: "kulgu" }) + M.yurak({ x: W / 2, y: 600, s: 0.9, yoz: p * 2 - 0.4 }) },
+  // 6. Savol + loop (27–32 s): birinchi kadrga qaytadi
+  { bosh: 27, oxir: 32, kamera: { z0: 1.05, z1: 1.18 }, yozuv: "Sizda kim birinchi\n<b>gap boshlaydi?</b>",
+    chiz: (p) => M.divan({ x: W / 2, y: 1240 }) + M.odam({ x: 330, y: 1240, poz: "otir", yon: -1, qol: "kokrak", ifoda: "jahl" }) +
+      M.odam({ x: 750, y: 1240, poz: "otir", yon: 1, jins: "a", qol: "kokrak", ifoda: "xafa" }) + M.devor({ x: W / 2, y: 1150, n: 8 }) },
+], {
+  yorliq: "MONO HIKOYALAR · 01",
+  subtitr: [[3.4, 5.6, "«Men haqman!»"], [5.6, 7.8, "«Yo'q, men!»"], [14.4, 17, "Bitta oddiy gap…"], [17, 19.8, "«Choy damlaymi?»"]],
+});
+</script></body></html>
